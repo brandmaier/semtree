@@ -252,8 +252,8 @@ bivariate model:</p>
 <span><span class="co">#&gt; AIC:       4243.926               8243.926                 8243.986</span></span>
 <span><span class="co">#&gt; BIC:      -5547.046               8268.465                 8252.584</span></span>
 <span><span class="co">#&gt; To get additional fit indices, see help(mxRefModels)</span></span>
-<span><span class="co">#&gt; timestamp: 2026-12-01 12:04:30 </span></span>
-<span><span class="co">#&gt; Wall clock time: 0.02158594 secs </span></span>
+<span><span class="co">#&gt; timestamp: 2026-12-01 13:48:31 </span></span>
+<span><span class="co">#&gt; Wall clock time: 0.02123308 secs </span></span>
 <span><span class="co">#&gt; optimizer:  SLSQP </span></span>
 <span><span class="co">#&gt; OpenMx version number: 2.22.11 </span></span>
 <span><span class="co">#&gt; Need help?  See help(mxSummary)</span></span></code></pre></div>
@@ -304,7 +304,7 @@ parameters given in <code>focus.parameter</code>.</p>
 <span><span class="va">tree.biv2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/semtree.html">semtree</a></span><span class="op">(</span><span class="va">model.biv</span>, <span class="va">df.biv</span>, constraints<span class="op">=</span></span>
 <span>                      <span class="fu"><a href="../reference/semtree.constraints.html">semtree.constraints</a></span><span class="op">(</span>focus.parameters <span class="op">=</span> <span class="st">"mu1"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; &gt; Model was not run. Estimating parameters now.</span></span>
-<span><span class="co">#&gt; Beginning initial fit attemptFit attempt 0, fit=8233.92582585158, new current best! (was 14528.4141425595)                                                                             Beginning initial fit attemptFit attempt 0, fit=8233.92582585143, new current best! (was 8233.92582585158)                                                                             Beginning initial fit attemptFit attempt 0, fit=3740.92185296731, new current best! (was 4086.36288912548)                                                                             Beginning initial fit attemptFit attempt 0, fit=3795.16307144921, new current best! (was 4147.56293672595)                                                                             <span style="color: #00BB00;">✔</span> Tree construction finished [took 2s].</span></span></code></pre></div>
+<span><span class="co">#&gt; Beginning initial fit attemptFit attempt 0, fit=8233.92582585158, new current best! (was 14528.4141425595)                                                                             Beginning initial fit attemptFit attempt 0, fit=8233.92582585143, new current best! (was 8233.92582585158)                                                                             Beginning initial fit attemptFit attempt 0, fit=3740.92185296731, new current best! (was 4086.36288912548)                                                                             Beginning initial fit attemptFit attempt 0, fit=3795.16307144921, new current best! (was 4147.56293672595)                                                                             <span style="color: #00BB00;">✔</span> Tree construction finished [took 1s].</span></span></code></pre></div>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">tree.biv2</span><span class="op">)</span></span></code></pre></div>
 <p><img src="constraints_files/figure-html/plbv2-1.png" class="r-plt" alt="" width="700"></p>

@@ -193,8 +193,8 @@ summary(result)
 #> AIC:       4243.926               8243.926                 8243.986
 #> BIC:      -5547.046               8268.465                 8252.584
 #> To get additional fit indices, see help(mxRefModels)
-#> timestamp: 2026-12-01 12:04:30 
-#> Wall clock time: 0.02158594 secs 
+#> timestamp: 2026-12-01 13:48:31 
+#> Wall clock time: 0.02123308 secs 
 #> optimizer:  SLSQP 
 #> OpenMx version number: 2.22.11 
 #> Need help?  See help(mxSummary)
@@ -269,7 +269,7 @@ Let us first set `mu1` as focus parameter:
 tree.biv2 <- semtree(model.biv, df.biv, constraints=
                       semtree.constraints(focus.parameters = "mu1"))
 #> > Model was not run. Estimating parameters now.
-#> Beginning initial fit attemptFit attempt 0, fit=8233.92582585158, new current best! (was 14528.4141425595)                                                                             Beginning initial fit attemptFit attempt 0, fit=8233.92582585143, new current best! (was 8233.92582585158)                                                                             Beginning initial fit attemptFit attempt 0, fit=3740.92185296731, new current best! (was 4086.36288912548)                                                                             Beginning initial fit attemptFit attempt 0, fit=3795.16307144921, new current best! (was 4147.56293672595)                                                                             ✔ Tree construction finished [took 2s].
+#> Beginning initial fit attemptFit attempt 0, fit=8233.92582585158, new current best! (was 14528.4141425595)                                                                             Beginning initial fit attemptFit attempt 0, fit=8233.92582585143, new current best! (was 8233.92582585158)                                                                             Beginning initial fit attemptFit attempt 0, fit=3740.92185296731, new current best! (was 4086.36288912548)                                                                             Beginning initial fit attemptFit attempt 0, fit=3795.16307144921, new current best! (was 4147.56293672595)                                                                             ✔ Tree construction finished [took 1s].
 ```
 
 ``` r

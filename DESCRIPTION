@@ -2,10 +2,10 @@ Package: semtree
 Type: Package
 Title: Recursive Partitioning for Structural Equation Models
 Authors@R: c(person("Andreas M. Brandmaier", email="andy@brandmaier.de", role=c("aut","cre")), 
-  person("John J. Prindle", email="jprindle@usc.edu",role=c("aut")),
-  person("Manuel Arnold", email="arnoldmz@hu-berlin.de",role=c("aut")),
-  person("Caspar J. Van Lissa", email="C.J.vanLissa@uu.nl",role=c("aut")), 
-  person("Moritz John",role="ctb"),
+  person("John J. Prindle", email="jprindle@usc.edu", role=c("aut")),
+  person("Manuel Arnold", email="arnoldmz@hu-berlin.de", role=c("aut")),
+  person("Caspar J. Van Lissa", email="C.J.vanLissa@uu.nl", role=c("aut")), 
+  person("Moritz John", role="ctb"),
   person("Franz Classe", role="ctb"))
 Author: Andreas M. Brandmaier [aut, cre],
   John J. Prindle [aut],
@@ -60,7 +60,7 @@ License: GPL-3
 Encoding: UTF-8
 LazyLoad: yes
 Version: 0.10.0
-Date: 2026-10-07
+Date: 2026-12-01
 VignetteBuilder: knitr
 BugReports: https://github.com/brandmaier/semtree/issues
 URL: https://github.com/brandmaier/semtree

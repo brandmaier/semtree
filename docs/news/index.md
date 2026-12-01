@@ -12,7 +12,9 @@
   `control = semtree_control(method = "fair", alpha = 1)` explicitly.
 - [`semtree.control()`](../reference/semtree_control.md) is deprecated
   in favor of [`semtree_control()`](../reference/semtree_control.md).
-  Existing calls issue a warning; use the new name in scripts.
+  Existing calls issue a warning; use the new name in scripts. The same
+  is true for [`semforest_control()`](../reference/semforest_control.md)
+  which is now favored.
 - Removed the deprecated `folds` argument and the unused `fold` option
   from tree controls.
 - Removed `global.invariance` from

@@ -8,7 +8,8 @@
   and variable importance estimates. To retain fair splitting, pass
   `control = semtree_control(method = "fair", alpha = 1)` explicitly.
 - `semtree.control()` is deprecated in favor of `semtree_control()`.
-  Existing calls issue a warning; use the new name in scripts.
+  Existing calls issue a warning; use the new name in scripts. The
+  same is true for `semforest_control()` which is now favored.
 - Removed the deprecated `folds` argument and the unused `fold` option
   from tree controls.
 - Removed `global.invariance` from `semtree.constraints()`. This option
