@@ -4,10 +4,12 @@
 \alias{thinOut}
 \title{Thin Out a Forest}
 \usage{
-thinOut(x)
+thinOut(x, verbose = FALSE)
 }
 \arguments{
 \item{x}{A SEM forest}
+
+\item{verbose}{Boolean. Return a message.}
 }
 \description{
 This is a function that removes all "empty" trees, that is, those

@@ -139,6 +139,12 @@ ScoreSplit <- function(model = NULL, mydata = NULL, control = NULL,
       # 26.08.2022: Perform likelihood ratio test if p = 0
       # (only possible with a likelihood; for WLS etc. keep p = 0 and
       #  break ties between covariates via the score test statistic)
+      pval <- test.results$p.value
+      if (length(pval) != 1L || !is.finite(pval) ||
+          pval < 0 || pval > 1) {
+        warning("Invalid score-test p-value for predictor: ", cur.name)
+      }
+      
       has_loglik <- control$sem.prog != "lavaan" ||
         model@Options$estimator == "ML"
       if (test.results$p.value == 0 && !has_loglik) {

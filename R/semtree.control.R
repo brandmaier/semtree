@@ -210,6 +210,7 @@ semtree_control <-
   }
 
 #' deprecated since version 0.10.0
+#' @param \dots Arguments passed to the control object. Please see \link{\code{semtree_control}}
 #' @noRd
 #' @export
 semtree.control <- function(...) {

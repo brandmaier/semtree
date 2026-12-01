@@ -36,9 +36,11 @@
 <url><loc>/reference/getParDiffForest.html</loc></url>
 <url><loc>/reference/getParDiffTree.html</loc></url>
 <url><loc>/reference/getTerminalNodes.html</loc></url>
+<url><loc>/reference/hellinger.html</loc></url>
 <url><loc>/reference/index.html</loc></url>
 <url><loc>/reference/isLeaf.html</loc></url>
 <url><loc>/reference/kl.html</loc></url>
+<url><loc>/reference/klsym.html</loc></url>
 <url><loc>/reference/lgcm.html</loc></url>
 <url><loc>/reference/merge.html</loc></url>
 <url><loc>/reference/merge.semforest.html</loc></url>
@@ -48,6 +50,7 @@
 <url><loc>/reference/partialDependence.html</loc></url>
 <url><loc>/reference/partialDependence_data.html</loc></url>
 <url><loc>/reference/partialDependence_growth.html</loc></url>
+<url><loc>/reference/plot.semtree.html</loc></url>
 <url><loc>/reference/plotParDiffForest.html</loc></url>
 <url><loc>/reference/plotParDiffTree.html</loc></url>
 <url><loc>/reference/plotTreeStructure.html</loc></url>
@@ -68,5 +71,6 @@
 <url><loc>/reference/thinOut.html</loc></url>
 <url><loc>/reference/toTable.html</loc></url>
 <url><loc>/reference/varimp.html</loc></url>
+<url><loc>/reference/varimpConvergencePlot.html</loc></url>
 </urlset>
 

@@ -12,7 +12,7 @@ semtreeApplyWrapper <- function(data,
                                 ...)
 {
   if (!is.na(seed)) {
-    cat("Set seed ", seed, " for tree in forest\n")
+    #ui_info("Setting seed ", seed, " for tree in forest\n")
     set.seed(seed)
   }
   

@@ -4,7 +4,7 @@
 #' splits over a \code{\link{semforest}} object.
 #' 
 #' 
-#' @aliases varimp plot.semforest.varimp varimpConvergencePlot print.semforest.varimp
+#' @aliases varimp plot.semforest.varimp print.semforest.varimp
 #' @param forest A \code{\link{semforest}} object
 #' @param var.names Covariates used in the forest creation process. NULL value
 #' will be automatically filled in by the function.
@@ -16,6 +16,7 @@
 #' marginal variable importance.
 #' @param strict Boolean. Default is TRUE. Only consider estimates from models if there were no model convergence problems. Otherwise, partial results are used, which may incur some downward bias.
 #' @param \dots Optional arguments.
+#' @seealso \code{\link{varimpConvergencePlot}}
 #' @author Andreas M. Brandmaier, John J. Prindle
 #' @references Brandmaier, A.M., Oertzen, T. v., McArdle, J.J., & Lindenberger,
 #' U. (2013). Structural equation model trees. \emph{Psychological Methods},

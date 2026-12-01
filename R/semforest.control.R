@@ -61,6 +61,8 @@ semforest_score_control <- function(...)
 }
 
 #' @rdname semforest.control
+#' @param \dots Arguments passed to the control object. Please see \link{\code{semtree_control}}
+#' @noRd
 #' @export
 semforest_control <- function(...)
 {

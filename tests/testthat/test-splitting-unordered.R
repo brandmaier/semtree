@@ -2,6 +2,10 @@ skip_on_cran()
 
 library(lavaan)
 library(semtree)
+
+test_that("Trees have exactly one split and first split is identical across methods and correct",
+          {
+            
 set.seed(2345)
 
 n = 200
@@ -27,8 +31,7 @@ plot(tree_score)
 plot(tree_naive)
 plot(tree_fair)
 
-test_that("Trees have exactly one split and first split is identical across methods and correct",
-          {
+
             expect_true(getDepth(tree_score)==1)
             expect_true(getDepth(tree_fair)==1)
             expect_true(getDepth(tree_naive)==1)

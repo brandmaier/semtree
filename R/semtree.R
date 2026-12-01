@@ -384,10 +384,15 @@ semtree <- function(model, data = NULL, control = NULL, constraints = NULL,
   meta$model.ids <- model.ids
   meta$covariate.ids <- covariate.ids
 
-  # init unique node counter
-  # 	assign("global.node.id",1,envir = getSemtreeNamespace())
-  # TODO: is there a better way to assign ids?
-  setGlobal("global.node.id", 1)
+  # ID function generator (actually starts at node id 1!)
+  next_id <- function() {
+    id <- 0L
+    
+    function() {
+      id <<- id + 1L
+      id
+    }
+  }
 
   # create default constraints if none specified for invariance testing of nested models
   if (is.null(invariance)) {
@@ -487,7 +492,8 @@ semtree <- function(model, data = NULL, control = NULL, constraints = NULL,
   tree <- growTree(
     model = model, mydata = data, control = control,
     invariance = invariance, meta = meta,
-    constraints = constraints, ...
+    constraints = constraints, next_id = next_id(), 
+    ...
   )
 
 

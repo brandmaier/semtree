@@ -4,107 +4,72 @@
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>Parallel SEM Forests with the future Package • semtree</title>
-<!-- jquery --><script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><!-- Bootstrap --><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.4.1/css/bootstrap.min.css" integrity="sha256-bZLfwXAP04zRMK2BjiO8iu9pf4FbLqX6zitd+tIvLhE=" crossorigin="anonymous">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.4.1/js/bootstrap.min.js" integrity="sha256-nuL8/2cJ5NDSSwnKD8VqreErSWHtnEP9E7AySL+1ev4=" crossorigin="anonymous"></script><!-- bootstrap-toc --><link rel="stylesheet" href="../bootstrap-toc.css">
-<script src="../bootstrap-toc.js"></script><!-- Font Awesome icons --><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.1/css/all.min.css" integrity="sha256-mmgLkCYLUQbXn0B1SRqzHar6dCnv9oZFPEC1g1cwlkk=" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.1/css/v4-shims.min.css" integrity="sha256-wZjR52fzng1pJHwx4aV2AO3yyTOXrcDW7jBpJtTwVxw=" crossorigin="anonymous">
-<!-- clipboard.js --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><!-- headroom.js --><script src="https://cdnjs.cloudflare.com/ajax/libs/headroom/0.11.0/headroom.min.js" integrity="sha256-AsUX4SJE1+yuDu5+mAVzJbuYNPHj/WroHuZ8Ir/CkE0=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/headroom/0.11.0/jQuery.headroom.min.js" integrity="sha256-ZX/yNShbjqsohH1k95liqY9Gd8uOiE1S4vZc+9KQ1K4=" crossorigin="anonymous"></script><!-- pkgdown --><link href="../pkgdown.css" rel="stylesheet">
-<script src="../pkgdown.js"></script><meta property="og:title" content="Parallel SEM Forests with the future Package">
-<!-- mathjax --><script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js" integrity="sha256-nvJJv9wWKEm88qvoQl9ekL2J+k/RWIsaSScxxlsrv8k=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/config/TeX-AMS-MML_HTMLorMML.js" integrity="sha256-84DKXVJXs0/F8OTMzX4UR909+jtl4G7SPypPavF+GfA=" crossorigin="anonymous"></script><!--[if lt IE 9]>
-<script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
-<script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
-<![endif]-->
+<script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
+<link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Parallel SEM Forests with the future Package">
 </head>
-<body data-spy="scroll" data-target="#toc">
+<body>
+    <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
-    <div class="container template-article">
-      <header><div class="navbar navbar-default navbar-fixed-top" role="navigation">
-  <div class="container">
-    <div class="navbar-header">
-      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false">
-        <span class="sr-only">Toggle navigation</span>
-        <span class="icon-bar"></span>
-        <span class="icon-bar"></span>
-        <span class="icon-bar"></span>
-      </button>
-      <span class="navbar-brand">
-        <a class="navbar-link" href="../index.html">semtree</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.10.0</span>
-      </span>
-    </div>
+    <nav class="navbar navbar-expand-lg fixed-top bg-light" data-bs-theme="light" aria-label="Site navigation"><div class="container">
 
-    <div id="navbar" class="navbar-collapse collapse">
-      <ul class="nav navbar-nav">
-<li>
-  <a href="../reference/index.html">Reference</a>
-</li>
-<li class="dropdown">
-  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-    Articles
+    <a class="navbar-brand me-2" href="../index.html">semtree</a>
 
-    <span class="caret"></span>
-  </a>
-  <ul class="dropdown-menu" role="menu">
-<li>
-      <a href="../articles/constraints.html">Constraints in semtree</a>
-    </li>
-    <li>
-      <a href="../articles/forests.html">SEM Forests</a>
-    </li>
-    <li>
-      <a href="../articles/future-parallel-semforest.html">Parallel SEM Forests with the future Package</a>
-    </li>
-    <li>
-      <a href="../articles/getting-started.html">Getting Started with the semtree package</a>
-    </li>
-    <li>
-      <a href="../articles/score-based-tests.html">SEM Trees with score-based tests</a>
-    </li>
-    <li>
-      <a href="../articles/semforest-focus.html">Focus parameters in SEM forests</a>
-    </li>
-    <li>
-      <a href="../articles/spi-semtree.html">Multiple-Testing Corrections: Personality Structure in the spi Dataset</a>
-    </li>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.10.0</small>
+
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div id="navbar" class="collapse navbar-collapse ms-3">
+      <ul class="navbar-nav me-auto">
+<li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
+<li class="active nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
+<li><a class="dropdown-item" href="../articles/constraints.html">Constraints in semtree</a></li>
+    <li><a class="dropdown-item" href="../articles/forests.html">SEM Forests</a></li>
+    <li><a class="dropdown-item" href="../articles/future-parallel-semforest.html">Parallel SEM Forests with the future Package</a></li>
+    <li><a class="dropdown-item" href="../articles/getting-started.html">Getting Started with the semtree package</a></li>
+    <li><a class="dropdown-item" href="../articles/score-based-tests.html">SEM Trees with score-based tests</a></li>
+    <li><a class="dropdown-item" href="../articles/semforest-focus.html">Focus parameters in SEM forests</a></li>
+    <li><a class="dropdown-item" href="../articles/spi-semtree.html">Multiple-Testing Corrections: Personality Structure in the spi Dataset</a></li>
   </ul>
 </li>
-<li>
-  <a href="../news/index.html">Changelog</a>
-</li>
+<li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul>
-<ul class="nav navbar-nav navbar-right">
-<li>
-  <a href="https://github.com/brandmaier/semtree/" class="external-link">
-    <span class="fab fa-github fa-lg"></span>
-
-  </a>
-</li>
+<ul class="navbar-nav">
+<li class="nav-item"><form class="form-inline" role="search">
+ <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json">
+</form></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/brandmaier/semtree/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
-<!--/.nav-collapse -->
+
+
   </div>
-<!--/.container -->
-</div>
-<!--/.navbar -->
+</nav><div class="container template-article">
 
 
 
-      </header><div class="row">
-  <div class="col-md-9 contents">
-    <div class="page-header toc-ignore">
-      <h1 data-toc-skip>Parallel SEM Forests with the future
-Package</h1>
+
+<div class="row">
+  <main id="main" class="col-md-9"><div class="page-header">
+
+      <h1>Parallel SEM Forests with the future Package</h1>
                         <h4 data-toc-skip class="author">Andreas M.
 Brandmaier</h4>
             
-            <h4 data-toc-skip class="date">2026-09-07</h4>
+            <h4 data-toc-skip class="date">2026-12-01</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/brandmaier/semtree/blob/HEAD/vignettes/future-parallel-semforest.Rmd" class="external-link"><code>vignettes/future-parallel-semforest.Rmd</code></a></small>
-      <div class="hidden name"><code>future-parallel-semforest.Rmd</code></div>
-
+      <div class="d-none name"><code>future-parallel-semforest.Rmd</code></div>
     </div>
 
     
@@ -123,10 +88,10 @@ distribute trees across the available CPU cores of a local machine.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/brandmaier/semtree" class="external-link">semtree</a></span><span class="op">)</span></span>
 <span><span class="co">#&gt; Loading required package: OpenMx</span></span>
-<span><span class="co">#&gt; Warning: package 'OpenMx' was built under R version 4.5.3</span></span>
+<span><span class="co">#&gt; Warning: package 'OpenMx' was built under R version 4.6.1</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://openmx.ssri.psu.edu/" class="external-link">OpenMx</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://future.futureverse.org" class="external-link">future</a></span><span class="op">)</span></span>
-<span><span class="co">#&gt; Warning: package 'future' was built under R version 4.5.3</span></span></code></pre></div>
+<span><span class="co">#&gt; Warning: package 'future' was built under R version 4.6.2</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="simulate-the-latent-growth-curve-data">Simulate the latent growth curve data<a class="anchor" aria-label="anchor" href="#simulate-the-latent-growth-curve-data"></a>
@@ -238,6 +203,27 @@ plans, such as <code>sequential</code> for non-parallel execution or
 <span><span class="fu"><a href="https://rdrr.io/r/base/on.exit.html" class="external-link">on.exit</a></span><span class="op">(</span><span class="fu">future</span><span class="fu">::</span><span class="fu"><a href="https://future.futureverse.org/reference/plan.html" class="external-link">plan</a></span><span class="op">(</span><span class="va">old_plan</span><span class="op">)</span>, add <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">workers</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">min</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fu">future</span><span class="fu">::</span><span class="fu"><a href="https://parallelly.futureverse.org/reference/availableCores.html" class="external-link">availableCores</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Warning in warn_future_reexport_deprecation("availableCores"):</span></span>
+<span><span class="co">#&gt; future::availableCores() is deprecated. Please use the identical</span></span>
+<span><span class="co">#&gt; parallelly::availableCores() instead [base::tryCatch() -&gt; tryCatchList() -&gt;</span></span>
+<span><span class="co">#&gt; tryCatchOne() -&gt; doTryCatch() -&gt; tryCatchList() -&gt; tryCatchOne() -&gt;</span></span>
+<span><span class="co">#&gt; doTryCatch() -&gt; base::withCallingHandlers() -&gt; base::saveRDS() -&gt;</span></span>
+<span><span class="co">#&gt; base::do.call() -&gt; base::(function (what, args, quote = FALSE, envir =</span></span>
+<span><span class="co">#&gt; parent.frame()) { if (!is.list(args)) stop("second argument must be a list") if</span></span>
+<span><span class="co">#&gt; (quote) args &lt;- lapply(args, enquote) .Internal(do.call(what, args, envir))</span></span>
+<span><span class="co">#&gt; })() -&gt; (function (..., seed = NULL) { if (!is.null(seed)) { set.seed(seed) if</span></span>
+<span><span class="co">#&gt; (requireNamespace("htmlwidgets", quietly = TRUE)) {</span></span>
+<span><span class="co">#&gt; htmlwidgets::setWidgetIdSeed(seed) } } options(knitr.graphics.rel_path = FALSE)</span></span>
+<span><span class="co">#&gt; rmarkdown::render(envir = globalenv(), ...) })() -&gt; rmarkdown::render() -&gt;</span></span>
+<span><span class="co">#&gt; knitr::knit() -&gt; knitr::process_file() -&gt; xfun:::handle_error() -&gt;</span></span>
+<span><span class="co">#&gt; knitr::with_options() -&gt; base::withCallingHandlers() -&gt; knitr::process_group()</span></span>
+<span><span class="co">#&gt; -&gt; knitr::call_block() -&gt; knitr::block_exec() -&gt; knitr::eng_r() -&gt;</span></span>
+<span><span class="co">#&gt; knitr::in_input_dir() -&gt; knitr::in_dir() -&gt; knitr::evaluate() -&gt;</span></span>
+<span><span class="co">#&gt; evaluate::evaluate() -&gt; base::withRestarts() -&gt; withRestartList() -&gt;</span></span>
+<span><span class="co">#&gt; withOneRestart() -&gt; doWithOneRestart() -&gt; withRestartList() -&gt; withOneRestart()</span></span>
+<span><span class="co">#&gt; -&gt; doWithOneRestart() -&gt; evaluate::with_handlers() -&gt; base::eval() -&gt; eval() -&gt;</span></span>
+<span><span class="co">#&gt; base::withCallingHandlers() -&gt; base::withVisible() -&gt; base::eval() -&gt; eval() -&gt;</span></span>
+<span><span class="co">#&gt; future::availableCores()]</span></span>
 <span><span class="fu">future</span><span class="fu">::</span><span class="fu"><a href="https://future.futureverse.org/reference/plan.html" class="external-link">plan</a></span><span class="op">(</span><span class="fu">future</span><span class="fu">::</span><span class="va"><a href="https://future.futureverse.org/reference/multisession.html" class="external-link">multisession</a></span>, workers <span class="op">=</span> <span class="va">workers</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
@@ -251,27 +237,27 @@ estimates.</p>
 subsequent vignette builds. Including the semtree package version in the
 cache key prevents results from an earlier release being reused
 accidentally.</p>
-<pre><code><span><span class="co">#&gt; Beginning initial fit attemptFit attempt 0, fit=4841.4129502689, new current best! (was 4841.68119221572)Beginning fit attempt 1 of at maximum 10 extra tries                        Fit attempt 1, fit=4841.41295026589, new current best! (was 4841.4129502689)                                                                            <span style="color: #00BB00;">✔</span> Tree construction finished [took 1s].</span></span>
-<span><span class="co">#&gt; Beginning initial fit attemptFit attempt 0, fit=4857.99683300402, new current best! (was 4859.21177661586)                                                                             Beginning initial fit attemptFit attempt 0, fit=2043.61820642061, new current best! (was 2554.34370851868)                                                                             Beginning initial fit attemptFit attempt 0, fit=1780.11329988171, new current best! (was 2303.65312449289)                                                                             <span style="color: #00BB00;">✔</span> Tree construction finished [took 3s].</span></span>
-<span><span class="co">#&gt; Beginning initial fit attemptFit attempt 0, fit=4837.2179115598, new current best! (was 4840.61442884144)                                                                            Beginning initial fit attemptFit attempt 0, fit=1901.15484935501, new current best! (was 2434.93404806847)                                                                             Beginning initial fit attemptFit attempt 0, fit=1879.95371736256, new current best! (was 2402.28386356542)                                                                             <span style="color: #00BB00;">✔</span> Tree construction finished [took 2s].</span></span>
-<span><span class="co">#&gt; Beginning initial fit attemptFit attempt 0, fit=4877.26068018816, new current best! (was 4878.8770102035)Beginning fit attempt 1 of at maximum 10 extra tries                        Fit attempt 1, fit=4877.26068017697, new current best! (was 4877.26068018816)                                                                             Beginning initial fit attemptFit attempt 0, fit=2455.74880690412, new current best! (was 2457.59307648514)                                                                             Beginning initial fit attemptFit attempt 0, fit=2417.87069004512, new current best! (was 2419.66760368406)                                                                             Beginning initial fit attemptFit attempt 0, fit=1009.69527284839, new current best! (was 1285.62730354037)                                                                             Beginning initial fit attemptFit attempt 0, fit=864.404336231437, new current best! (was 1132.2433865349)                                                                            <span style="color: #00BB00;">✔</span> Tree construction finished [took 5s].</span></span>
-<span><span class="co">#&gt; Beginning initial fit attemptFit attempt 0, fit=4797.07462072364, new current best! (was 4798.39076237284)                                                                             Beginning initial fit attemptFit attempt 0, fit=1944.82725881168, new current best! (was 2499.09633094297)                                                                             Beginning initial fit attemptFit attempt 0, fit=1750.76043665217, new current best! (was 2297.97828985628)                                                                             Beginning initial fit attemptFit attempt 0, fit=956.515708206734, new current best! (was 962.000629661226)                                                                             Beginning initial fit attemptFit attempt 0, fit=780.103283389691, new current best! (was 788.759806995574)                                                                             <span style="color: #00BB00;">✔</span> Tree construction finished [took 4s].</span></span>
+<pre><code><span><span class="co">#&gt; Beginning initial fit attemptFit attempt 0, fit=4841.4129502689, new current best! (was 4841.68119221572)Beginning fit attempt 1 of at maximum 10 extra tries                        Fit attempt 1, fit=4841.41295026589, new current best! (was 4841.4129502689)                                                                            <span style="color: #00BB00;">✔</span> Tree construction finished [took less than a second].</span></span>
+<span><span class="co">#&gt; Beginning initial fit attemptFit attempt 0, fit=4857.99683300402, new current best! (was 4859.21177661586)                                                                             Beginning initial fit attemptFit attempt 0, fit=2043.61820642061, new current best! (was 2554.34370851868)                                                                             Beginning initial fit attemptFit attempt 0, fit=1780.11329988171, new current best! (was 2303.65312449289)                                                                             <span style="color: #00BB00;">✔</span> Tree construction finished [took 1s].</span></span>
+<span><span class="co">#&gt; Beginning initial fit attemptFit attempt 0, fit=4837.2179115598, new current best! (was 4840.61442884144)                                                                            Beginning initial fit attemptFit attempt 0, fit=1901.15484935501, new current best! (was 2434.93404806847)                                                                             Beginning initial fit attemptFit attempt 0, fit=1879.95371736256, new current best! (was 2402.28386356542)                                                                             <span style="color: #00BB00;">✔</span> Tree construction finished [took 1s].</span></span>
+<span><span class="co">#&gt; Beginning initial fit attemptFit attempt 0, fit=4877.26068018816, new current best! (was 4878.8770102035)Beginning fit attempt 1 of at maximum 10 extra tries                        Fit attempt 1, fit=4877.26068017697, new current best! (was 4877.26068018816)                                                                             Beginning initial fit attemptFit attempt 0, fit=2455.74880690412, new current best! (was 2457.59307648514)                                                                             Beginning initial fit attemptFit attempt 0, fit=2417.87069004512, new current best! (was 2419.66760368406)                                                                             Beginning initial fit attemptFit attempt 0, fit=1009.69527284839, new current best! (was 1285.62730354037)                                                                             Beginning initial fit attemptFit attempt 0, fit=864.404336231437, new current best! (was 1132.2433865349)                                                                            <span style="color: #00BB00;">✔</span> Tree construction finished [took 2s].</span></span>
+<span><span class="co">#&gt; Beginning initial fit attemptFit attempt 0, fit=4797.07462072364, new current best! (was 4798.39076237284)                                                                             Beginning initial fit attemptFit attempt 0, fit=1944.82725881168, new current best! (was 2499.09633094297)                                                                             Beginning initial fit attemptFit attempt 0, fit=1750.76043665217, new current best! (was 2297.97828985628)                                                                             Beginning initial fit attemptFit attempt 0, fit=956.515708206734, new current best! (was 962.000629661226)                                                                             Beginning initial fit attemptFit attempt 0, fit=780.103283389691, new current best! (was 788.759806995574)                                                                             <span style="color: #00BB00;">✔</span> Tree construction finished [took 2s].</span></span>
 <span><span class="co">#&gt; Beginning initial fit attemptFit attempt 0, fit=4843.28555041772, new current best! (was 4846.13143455715)                                                                             <span style="color: #00BB00;">✔</span> Tree construction finished [took less than a second].</span></span>
-<span><span class="co">#&gt; Beginning initial fit attemptFit attempt 0, fit=4740.87356224327, new current best! (was 4742.94988525661)                                                                             Beginning initial fit attemptFit attempt 0, fit=1987.16384152455, new current best! (was 2501.00102936027)                                                                             Beginning initial fit attemptFit attempt 0, fit=1723.7612009215, new current best! (was 2239.87253285012)                                                                            <span style="color: #00BB00;">✔</span> Tree construction finished [took 3s].</span></span>
-<span><span class="co">#&gt; Beginning initial fit attemptFit attempt 0, fit=4885.05897783269, new current best! (was 4886.26235257213)Beginning fit attempt 1 of at maximum 10 extra tries                         Fit attempt 1, fit=4885.05897782651, new current best! (was 4885.05897783269)                                                                             Beginning initial fit attemptFit attempt 0, fit=2464.32900562986, new current best! (was 2470.76759441273)                                                                             Beginning initial fit attemptFit attempt 0, fit=993.483010209017, new current best! (was 1238.03252556992)                                                                             Beginning initial fit attemptFit attempt 0, fit=952.389689284671, new current best! (was 1226.29648005032)                                                                             Beginning initial fit attemptFit attempt 0, fit=2407.20648366729, new current best! (was 2414.29138332742)                                                                             <span style="color: #00BB00;">✔</span> Tree construction finished [took 4s].</span></span>
-<span><span class="co">#&gt; Beginning initial fit attemptFit attempt 0, fit=4848.28071768685, new current best! (was 4850.81501043059)Beginning fit attempt 1 of at maximum 10 extra tries                         Fit attempt 1, fit=4848.2807176816, new current best! (was 4848.28071768685)                                                                            Beginning initial fit attemptFit attempt 0, fit=2469.22523372227, new current best! (was 2476.615680638)                                                                           Beginning initial fit attemptFit attempt 0, fit=954.793849932762, new current best! (was 1237.72566830339)                                                                             Beginning initial fit attemptFit attempt 0, fit=942.277311486197, new current best! (was 1231.49956536966)                                                                             Beginning initial fit attemptFit attempt 0, fit=2363.81170620688, new current best! (was 2371.66503716345)                                                                             <span style="color: #00BB00;">✔</span> Tree construction finished [took 4s].</span></span>
-<span><span class="co">#&gt; Beginning initial fit attemptFit attempt 0, fit=4832.50378626754, new current best! (was 4834.60301704753)                                                                             Beginning initial fit attemptFit attempt 0, fit=2002.03422991225, new current best! (was 2550.55216666672)                                                                             Beginning initial fit attemptFit attempt 0, fit=953.157968486568, new current best! (was 955.205678494332)                                                                             Beginning initial fit attemptFit attempt 0, fit=1044.98518133996, new current best! (was 1046.82855138445)                                                                             Beginning initial fit attemptFit attempt 0, fit=1728.81097960556, new current best! (was 2281.95161964954)                                                                             <span style="color: #00BB00;">✔</span> Tree construction finished [took 4s].</span></span>
-<span><span class="co">#&gt; Beginning initial fit attemptFit attempt 0, fit=4838.30329089626, new current best! (was 4839.69453713705)                                                                             Beginning initial fit attemptFit attempt 0, fit=1931.61992456887, new current best! (was 2443.97255945332)                                                                             Beginning initial fit attemptFit attempt 0, fit=1864.39482482846, new current best! (was 2394.33073141645)                                                                             <span style="color: #00BB00;">✔</span> Tree construction finished [took 4s].</span></span>
-<span><span class="co">#&gt; Beginning initial fit attemptFit attempt 0, fit=4815.73245572566, new current best! (was 4816.10818458514)                                                                             <span style="color: #00BB00;">✔</span> Tree construction finished [took 1s].</span></span>
-<span><span class="co">#&gt; Beginning initial fit attemptFit attempt 0, fit=4766.80701495913, new current best! (was 4767.8832438517)                                                                            Beginning initial fit attemptFit attempt 0, fit=1917.1036870605, new current best! (was 2476.50135952985)                                                                            Beginning initial fit attemptFit attempt 0, fit=1762.44980486545, new current best! (was 2290.30565539497)                                                                             Beginning initial fit attemptFit attempt 0, fit=958.743305635649, new current best! (was 963.3258765412)                                                                           Beginning initial fit attemptFit attempt 0, fit=792.862686353358, new current best! (was 799.123928326935)                                                                             <span style="color: #00BB00;">✔</span> Tree construction finished [took 4s].</span></span>
-<span><span class="co">#&gt; Beginning initial fit attemptFit attempt 0, fit=4825.57164723138, new current best! (was 4826.61394093424)                                                                             Beginning initial fit attemptFit attempt 0, fit=1945.72610223376, new current best! (was 2503.19585707468)                                                                             Beginning initial fit attemptFit attempt 0, fit=1794.17783811362, new current best! (was 2322.37579001318)                                                                             <span style="color: #00BB00;">✔</span> Tree construction finished [took 3s].</span></span>
-<span><span class="co">#&gt; Beginning initial fit attemptFit attempt 0, fit=4759.79018090796, new current best! (was 4762.95192064227)Beginning fit attempt 1 of at maximum 10 extra tries                         Fit attempt 1, fit=4759.790180905, new current best! (was 4759.79018090796)                                                                           Beginning initial fit attemptFit attempt 0, fit=2021.83680962457, new current best! (was 2527.55274066178)                                                                             Beginning initial fit attemptFit attempt 0, fit=950.947309081485, new current best! (was 953.18841716907)                                                                            Beginning initial fit attemptFit attempt 0, fit=1066.60106267887, new current best! (was 1068.64839246678)                                                                             Beginning initial fit attemptFit attempt 0, fit=1706.77845806714, new current best! (was 2232.23744027947)                                                                             <span style="color: #00BB00;">✔</span> Tree construction finished [took 4s].</span></span>
+<span><span class="co">#&gt; Beginning initial fit attemptFit attempt 0, fit=4740.87356224327, new current best! (was 4742.94988525661)                                                                             Beginning initial fit attemptFit attempt 0, fit=1987.16384152455, new current best! (was 2501.00102936027)                                                                             Beginning initial fit attemptFit attempt 0, fit=1723.7612009215, new current best! (was 2239.87253285012)                                                                            <span style="color: #00BB00;">✔</span> Tree construction finished [took 1s].</span></span>
+<span><span class="co">#&gt; Beginning initial fit attemptFit attempt 0, fit=4885.05897783269, new current best! (was 4886.26235257213)Beginning fit attempt 1 of at maximum 10 extra tries                         Fit attempt 1, fit=4885.05897782651, new current best! (was 4885.05897783269)                                                                             Beginning initial fit attemptFit attempt 0, fit=2464.32900562986, new current best! (was 2470.76759441273)                                                                             Beginning initial fit attemptFit attempt 0, fit=993.483010209017, new current best! (was 1238.03252556992)                                                                             Beginning initial fit attemptFit attempt 0, fit=952.389689284671, new current best! (was 1226.29648005032)                                                                             Beginning initial fit attemptFit attempt 0, fit=2407.20648366729, new current best! (was 2414.29138332742)                                                                             <span style="color: #00BB00;">✔</span> Tree construction finished [took 2s].</span></span>
+<span><span class="co">#&gt; Beginning initial fit attemptFit attempt 0, fit=4848.28071768685, new current best! (was 4850.81501043059)Beginning fit attempt 1 of at maximum 10 extra tries                         Fit attempt 1, fit=4848.2807176816, new current best! (was 4848.28071768685)                                                                            Beginning initial fit attemptFit attempt 0, fit=2469.22523372227, new current best! (was 2476.615680638)                                                                           Beginning initial fit attemptFit attempt 0, fit=954.793849932762, new current best! (was 1237.72566830339)                                                                             Beginning initial fit attemptFit attempt 0, fit=942.277311486197, new current best! (was 1231.49956536966)                                                                             Beginning initial fit attemptFit attempt 0, fit=2363.81170620688, new current best! (was 2371.66503716345)                                                                             <span style="color: #00BB00;">✔</span> Tree construction finished [took 2s].</span></span>
+<span><span class="co">#&gt; Beginning initial fit attemptFit attempt 0, fit=4832.50378626754, new current best! (was 4834.60301704753)                                                                             Beginning initial fit attemptFit attempt 0, fit=2002.03422991225, new current best! (was 2550.55216666672)                                                                             Beginning initial fit attemptFit attempt 0, fit=953.157968486568, new current best! (was 955.205678494332)                                                                             Beginning initial fit attemptFit attempt 0, fit=1044.98518133996, new current best! (was 1046.82855138445)                                                                             Beginning initial fit attemptFit attempt 0, fit=1728.81097960556, new current best! (was 2281.95161964954)                                                                             <span style="color: #00BB00;">✔</span> Tree construction finished [took 2s].</span></span>
+<span><span class="co">#&gt; Beginning initial fit attemptFit attempt 0, fit=4838.30329089626, new current best! (was 4839.69453713705)                                                                             Beginning initial fit attemptFit attempt 0, fit=1931.61992456887, new current best! (was 2443.97255945332)                                                                             Beginning initial fit attemptFit attempt 0, fit=1864.39482482846, new current best! (was 2394.33073141645)                                                                             <span style="color: #00BB00;">✔</span> Tree construction finished [took 1s].</span></span>
+<span><span class="co">#&gt; Beginning initial fit attemptFit attempt 0, fit=4815.73245572566, new current best! (was 4816.10818458514)                                                                             <span style="color: #00BB00;">✔</span> Tree construction finished [took less than a second].</span></span>
+<span><span class="co">#&gt; Beginning initial fit attemptFit attempt 0, fit=4766.80701495913, new current best! (was 4767.8832438517)                                                                            Beginning initial fit attemptFit attempt 0, fit=1917.1036870605, new current best! (was 2476.50135952985)                                                                            Beginning initial fit attemptFit attempt 0, fit=1762.44980486545, new current best! (was 2290.30565539497)                                                                             Beginning initial fit attemptFit attempt 0, fit=958.743305635649, new current best! (was 963.3258765412)                                                                           Beginning initial fit attemptFit attempt 0, fit=792.862686353358, new current best! (was 799.123928326935)                                                                             <span style="color: #00BB00;">✔</span> Tree construction finished [took 2s].</span></span>
+<span><span class="co">#&gt; Beginning initial fit attemptFit attempt 0, fit=4825.57164723138, new current best! (was 4826.61394093424)                                                                             Beginning initial fit attemptFit attempt 0, fit=1945.72610223376, new current best! (was 2503.19585707468)                                                                             Beginning initial fit attemptFit attempt 0, fit=1794.17783811362, new current best! (was 2322.37579001318)                                                                             <span style="color: #00BB00;">✔</span> Tree construction finished [took 1s].</span></span>
+<span><span class="co">#&gt; Beginning initial fit attemptFit attempt 0, fit=4759.79018090796, new current best! (was 4762.95192064227)Beginning fit attempt 1 of at maximum 10 extra tries                         Fit attempt 1, fit=4759.790180905, new current best! (was 4759.79018090796)                                                                           Beginning initial fit attemptFit attempt 0, fit=2021.83680962457, new current best! (was 2527.55274066178)                                                                             Beginning initial fit attemptFit attempt 0, fit=950.947309081485, new current best! (was 953.18841716907)                                                                            Beginning initial fit attemptFit attempt 0, fit=1066.60106267887, new current best! (was 1068.64839246678)                                                                             Beginning initial fit attemptFit attempt 0, fit=1706.77845806714, new current best! (was 2232.23744027947)                                                                             <span style="color: #00BB00;">✔</span> Tree construction finished [took 2s].</span></span>
 <span><span class="co">#&gt; Beginning initial fit attemptFit attempt 0, fit=4792.56044371011, new current best! (was 4793.25942269636)                                                                             <span style="color: #00BB00;">✔</span> Tree construction finished [took less than a second].</span></span>
-<span><span class="co">#&gt; Beginning initial fit attemptFit attempt 0, fit=4816.01457604909, new current best! (was 4818.703991084)Beginning fit attempt 1 of at maximum 10 extra tries                       Fit attempt 1, fit=4816.01457604293, new current best! (was 4816.01457604909)                                                                             Beginning initial fit attemptFit attempt 0, fit=1972.26018811376, new current best! (was 2491.30644425653)                                                                             Beginning initial fit attemptFit attempt 0, fit=1790.38190255829, new current best! (was 2324.70813180017)                                                                             <span style="color: #00BB00;">✔</span> Tree construction finished [took 3s].</span></span>
+<span><span class="co">#&gt; Beginning initial fit attemptFit attempt 0, fit=4816.01457604909, new current best! (was 4818.703991084)Beginning fit attempt 1 of at maximum 10 extra tries                       Fit attempt 1, fit=4816.01457604293, new current best! (was 4816.01457604909)                                                                             Beginning initial fit attemptFit attempt 0, fit=1972.26018811376, new current best! (was 2491.30644425653)                                                                             Beginning initial fit attemptFit attempt 0, fit=1790.38190255829, new current best! (was 2324.70813180017)                                                                             <span style="color: #00BB00;">✔</span> Tree construction finished [took 1s].</span></span>
 <span><span class="co">#&gt; Beginning initial fit attemptFit attempt 0, fit=4848.46694579256, new current best! (was 4849.91198197862)                                                                             <span style="color: #00BB00;">✔</span> Tree construction finished [took less than a second].</span></span>
-<span><span class="co">#&gt; Beginning initial fit attemptFit attempt 0, fit=4751.03354812164, new current best! (was 4755.23806730752)Beginning fit attempt 1 of at maximum 10 extra tries                         Fit attempt 1, fit=4751.03354811434, new current best! (was 4751.03354812164)                                                                             <span style="color: #00BB00;">✔</span> Tree construction finished [took 1s].</span></span>
-<span><span class="co">#&gt; Beginning initial fit attemptFit attempt 0, fit=4826.1893879509, new current best! (was 4829.00149100655)                                                                            Beginning initial fit attemptFit attempt 0, fit=2022.31943600189, new current best! (was 2524.97809631185)                                                                             Beginning initial fit attemptFit attempt 0, fit=954.133949182883, new current best! (was 956.418957565883)                                                                             Beginning initial fit attemptFit attempt 0, fit=1063.97419812605, new current best! (was 1065.90047837627)                                                                             Beginning initial fit attemptFit attempt 0, fit=1764.07469136654, new current best! (was 2301.2112917175)                                                                            <span style="color: #00BB00;">✔</span> Tree construction finished [took 4s].</span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> Forest completed [took 46s]</span></span></code></pre>
+<span><span class="co">#&gt; Beginning initial fit attemptFit attempt 0, fit=4751.03354812164, new current best! (was 4755.23806730752)Beginning fit attempt 1 of at maximum 10 extra tries                         Fit attempt 1, fit=4751.03354811434, new current best! (was 4751.03354812164)                                                                             <span style="color: #00BB00;">✔</span> Tree construction finished [took less than a second].</span></span>
+<span><span class="co">#&gt; Beginning initial fit attemptFit attempt 0, fit=4826.1893879509, new current best! (was 4829.00149100655)                                                                            Beginning initial fit attemptFit attempt 0, fit=2022.31943600189, new current best! (was 2524.97809631185)                                                                             Beginning initial fit attemptFit attempt 0, fit=954.133949182883, new current best! (was 956.418957565883)                                                                             Beginning initial fit attemptFit attempt 0, fit=1063.97419812605, new current best! (was 1065.90047837627)                                                                             Beginning initial fit attemptFit attempt 0, fit=1764.07469136654, new current best! (was 2301.2112917175)                                                                            <span style="color: #00BB00;">✔</span> Tree construction finished [took 2s].</span></span>
+<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> Forest completed [took 17s]</span></span></code></pre>
 </div>
 <div class="section level2">
 <h2 id="inspect-variable-importance">Inspect variable importance<a class="anchor" aria-label="anchor" href="#inspect-variable-importance"></a>
@@ -292,29 +278,22 @@ permutation step when multiple predictors are present.</p>
 (triggered via <code>on.exit</code>) returns the session to its prior
 parallel configuration.</p>
 </div>
-  </div>
-
-  <div class="col-md-3 hidden-xs hidden-sm" id="pkgdown-sidebar">
-
-      </div>
-
+  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+    </nav></aside>
 </div>
 
 
 
-      <footer><div class="copyright">
-  <p></p>
-<p>Developed by Andreas M. Brandmaier, John J. Prindle, Manuel Arnold, Caspar J. Van Lissa.</p>
+    <footer><div class="pkgdown-footer-left">
+  <p>Developed by Andreas M. Brandmaier, John J. Prindle, Manuel Arnold, Caspar J. Van Lissa.</p>
 </div>
 
-<div class="pkgdown">
-  <p></p>
-<p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.0.</p>
+<div class="pkgdown-footer-right">
+  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
-      </footer>
+    </footer>
 </div>
-
 
 
 

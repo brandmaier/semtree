@@ -1,3 +1,4 @@
+
 plot_partialDependence <-
   function(x,
            parameter = NULL,
@@ -5,7 +6,8 @@ plot_partialDependence <-
            xlab = NULL,
            ylab = NULL,
            ...) {
-    
+  
+    # TODO: is this fixed with the rlang import above?  
     # weird hack to stop CRAN from complaining about
     # ggplot2 .data[[...]] argument
     .data <- NULL
@@ -64,8 +66,10 @@ plot_partialDependence <-
       if (!is_fac1) {
         gp <- ggplot2::ggplot(
           x$samples,
-          ggplot2::aes_string(x = x$reference.var[1], y = parameter)
-        ) +
+          ggplot2::aes(
+            x = .data[[x$reference.var[1]]],
+            y = .data[[parameter]]
+          )) +
           ggplot2::geom_line() +
           ggplot2::theme_light() +
           ggplot2::ggtitle("Partial Dependence Plot")

@@ -7,55 +7,95 @@ library(lavaan)
 library(semtree)
 
 # generate observations of an ordered factor with labels
-set.seed(458)
-n <- 1000
-var_unordered <- factor(sample(c("lightning","rain","sunshine","snow"),n,TRUE))
-x <- rnorm(n)+ifelse(var_unordered=="rain",20,0)
-x <- x+ifelse(var_unordered=="sunshine",20,0)
-
-df <- data.frame(x, var_unordered)
-model = "x ~~ x; x ~mu*1"
-fitted_model <- lavaan(model, df)
-tree = semtree(fitted_model, df, control=semtree_control(method="score"))
-test_that("optimal split is chosen", {
-  expect_true(all(tree$rule$value==c("lightning","snow")))
-  expect_equal(tree$rule$relation,"%in%")
+test_that("score splitting finds the unordered-factor partition", {
+  group <- factor(rep(
+    c("lightning", "rain", "sunshine", "snow"),
+    each = 25
+  ))
+  
+  noise <- rep(seq(-1, 1, length.out = 25), times = 4)
+  df <- data.frame(
+    x = noise + ifelse(group %in% c("rain", "sunshine"), 20, 0),
+    var_unordered = group
+  )
+  
+  model <- lavaan::lavaan("x ~~ x; x ~ mu*1", data = df)
+  tree <- semtree(
+    model, data = df,
+    control = semtree_control(
+      method = "score",
+      max.depth = 1,
+      min.N = 40,
+      min.bucket = 20
+    )
+  )
+  
+  selected <- as.character(tree$rule$value)
+  
+  expect_equal(tree$rule$relation, "%in%")
+  expect_true(
+    setequal(selected, c("lightning", "snow")) ||
+      setequal(selected, c("rain", "sunshine"))
+  )
 })
 
-plot(tree)
 
-
-# 
-n <- 100
-var_ordered <- ordered(sample(c("A","B","C","D"), n, replace=TRUE))
-x <- rnorm(n) + ifelse(var_ordered>="C",10,0)
-
-df <- data.frame(x, var_ordered)
-model = "x ~~ x; x ~mu*1"
-fitted_model <- lavaan(model, df)
-tree = semtree(fitted_model, df, control=semtree_control(method="score"))
-plot(tree)
-test_that("optimal split is chosen", {
-  expect_equal(tree$rule$value,"B")
-  expect_equal(tree$rule$relation,">")
+test_that("score splitting finds the boundary in an ordered predictor", {
+  group <- ordered(
+    rep(c("A", "B", "C", "D"), each = 25),
+    levels = c("A", "B", "C", "D")
+  )
+  
+  # Same within-group variation; a clear mean shift between B and C.
+  noise <- rep(seq(-1, 1, length.out = 25), times = 4)
+  df <- data.frame(
+    x = noise + ifelse(group >= "C", 10, 0),
+    var_ordered = group
+  )
+  
+  model <- lavaan::lavaan("x ~~ x; x ~ mu*1", data = df)
+  
+  tree <- semtree(
+    model,
+    data = df,
+    control = semtree_control(
+      method = "score",
+      max.depth = 1,
+      min.N = 40,
+      min.bucket = 20
+    )
+  )
+  
+  expect_equal(tree$rule$value, "B")
+  expect_equal(tree$rule$relation, ">")
 })
 
-tree = semtree(fitted_model, df, control=semtree_control(method="score",min.bucket = 50))
 
 
-# generate observations of an ordered factor with labels
-set.seed(458)
-n <- 1000
-var_metric <- runif(n,-10,+10)
-x <- rnorm(n)+var_metric
 
-df <- data.frame(x, var_metric)
-model = "x ~~ x; x ~mu*1"
-fitted_model <- lavaan(model, df)
-tree = semtree(fitted_model, df, control=semtree_control(method="score"))
-test_that("optimal split is chosen", {
-#  expect_true(all(tree$rule$value==c("lightning","snow")))
-  expect_equal(tree$rule$relation,">=")
+test_that("score splitting separates a numeric mean shift", {
+  predictor <- seq(-10, 10, length.out = 100)
+  noise <- rep(seq(-1, 1, length.out = 50), times = 2)
+  
+  df <- data.frame(
+    x = noise + ifelse(predictor >= 0, 10, 0),
+    var_metric = predictor
+  )
+  
+  model <- lavaan::lavaan("x ~~ x; x ~ mu*1", data = df)
+  tree <- semtree(
+    model, data = df,
+    control = semtree_control(
+      method = "score",
+      max.depth = 1,
+      min.N = 40,
+      min.bucket = 20
+    )
+  )
+  
+  expect_equal(tree$rule$relation, ">=")
+  
+  # Check the partition rather than a particular threshold convention.
+  selected <- df$var_metric >= tree$rule$value
+  expect_equal(selected, df$var_metric >= 0)
 })
-
-plot(tree)

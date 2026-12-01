@@ -1,0 +1,11 @@
+test_that("grids preserve user id columns and accept data.tables", {
+  dat <- data.frame(id = 11:13, z = 1:3, w = 4:6)
+  grid <- partialDependence_data(dat, "z", support = 2)
+  expect_equal(grid$id, rep(11:13, 2))
+  expect_equal(grid$z, rep(c(1L, 3L), each = 3))
+  expect_equal(grid, partialDependence_data(data.table::as.data.table(dat), "z", support = 2))
+  expect_equal(nrow(partialDependence_data(dat, "id", support = 2)), 6L)
+  identified <- partialDependence_data(dat, "z", support = 2, keep_id = TRUE)
+  expect_equal(identified$.pd_id, rep(1:3, 2))
+  expect_equal(dat$id, 11:13)
+})

@@ -88,51 +88,65 @@ import(rpart)
 importFrom(data.table,data.table)
 importFrom(dplyr,"%>%")
 importFrom(grDevices,heat.colors)
-importFrom(graphics,barplot)
-importFrom(graphics,hist)
-importFrom(graphics,legend)
-importFrom(graphics,lines)
-importFrom(graphics,pairs)
-importFrom(graphics,par)
-importFrom(graphics,plot)
-importFrom(graphics,strwidth)
-importFrom(graphics,text)
-importFrom(lavaan,lavScores)
-importFrom(lavaan,nobs)
-importFrom(lavaan,vcov)
-importFrom(methods,hasArg)
-importFrom(methods,is)
-importFrom(parallel,clusterMap)
-importFrom(parallel,parLapply)
+importFrom(graphics,
+  barplot,
+  hist,
+  legend,
+  lines,
+  pairs,
+  par,
+  plot,
+  strwidth,
+  text
+)
+importFrom(lavaan,
+  lavScores,
+  nobs,
+  vcov
+)
+importFrom(methods,
+  hasArg,
+  is
+)
+importFrom(parallel,
+  clusterMap,
+  parLapply
+)
 importFrom(sandwich,bread)
-importFrom(stats,as.dist)
-importFrom(stats,as.formula)
-importFrom(stats,cmdscale)
-importFrom(stats,coef)
-importFrom(stats,cor)
-importFrom(stats,cov)
-importFrom(stats,dist)
-importFrom(stats,logLik)
-importFrom(stats,median)
-importFrom(stats,pchisq)
-importFrom(stats,predict)
-importFrom(stats,qnorm)
-importFrom(stats,rnorm)
-importFrom(stats,runif)
-importFrom(stats,var)
-importFrom(strucchange,catL2BB)
-importFrom(strucchange,maxBB)
-importFrom(strucchange,meanL2BB)
-importFrom(strucchange,ordL2BB)
-importFrom(strucchange,ordwmax)
-importFrom(strucchange,root.matrix)
-importFrom(strucchange,sctest)
-importFrom(strucchange,supLM)
-importFrom(utils,data)
-importFrom(utils,flush.console)
-importFrom(utils,getS3method)
-importFrom(utils,sessionInfo)
-importFrom(utils,setTxtProgressBar)
-importFrom(utils,str)
-importFrom(utils,toLatex)
+importFrom(stats,
+  as.dist,
+  as.formula,
+  cmdscale,
+  coef,
+  cor,
+  cov,
+  dist,
+  logLik,
+  median,
+  pchisq,
+  predict,
+  qnorm,
+  rnorm,
+  runif,
+  var
+)
+importFrom(strucchange,
+  catL2BB,
+  maxBB,
+  meanL2BB,
+  ordL2BB,
+  ordwmax,
+  root.matrix,
+  sctest,
+  supLM
+)
+importFrom(utils,
+  data,
+  flush.console,
+  getS3method,
+  sessionInfo,
+  setTxtProgressBar,
+  str,
+  toLatex
+)
 importFrom(zoo,zoo)

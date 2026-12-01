@@ -12,8 +12,13 @@
 #
 #
 growTree <- function(model = NULL, mydata = NULL,
-                     control = NULL, invariance = NULL, meta = NULL,
-                     edgelabel = NULL, depth = 0, constraints = NULL, ...) {
+                     control = NULL, 
+                     invariance = NULL, 
+                     meta = NULL,
+                     edgelabel = NULL, 
+                     depth = 0, 
+                     constraints = NULL, 
+                     next_id = NULL, ...) {
   if (is.null(mydata)) {
     stop("There was no data for growing the tree")
   }
@@ -268,9 +273,8 @@ growTree <- function(model = NULL, mydata = NULL,
 
 
 
-  # add unique node id via global variable
-  node$node_id <- getGlobal("global.node.id")
-  setGlobal("global.node.id", node$node_id + 1)
+  # add unique node id via an id generator
+  if (!is.null(next_id)) node$node_id <- next_id()
 
   # determine whether we should skip splitting
   # 1. minimum cases in node
@@ -653,8 +657,16 @@ growTree <- function(model = NULL, mydata = NULL,
 
     # recursively continue splitting
     # result1 - RHS; result2 - LHS
-    result2 <- growTree(node$model, sub2, control, invariance, meta, edgelabel = 0, depth = depth + 1, constraints, forced_splits = forced_splits)
-    result1 <- growTree(node$model, sub1, control, invariance, meta, edgelabel = 1, depth = depth + 1, constraints, forced_splits = forced_splits)
+    result2 <- growTree(node$model, sub2, control, 
+                        invariance, meta, edgelabel = 0, 
+                        depth = depth + 1, constraints, 
+                        forced_splits = forced_splits,
+                        next_id = next_id)
+    result1 <- growTree(node$model, sub1, control, 
+                        invariance, meta, edgelabel = 1, 
+                        depth = depth + 1, constraints, 
+                        forced_splits = forced_splits,
+                        next_id = next_id)
 
     # store results in recursive list structure
     node$left_child <- result2

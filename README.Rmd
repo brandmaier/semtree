@@ -40,10 +40,8 @@ install.packages("semtree")
 To install the latest semtree package directly from GitHub, copy the following line into R:
 ```{r, eval=FALSE}
 library(devtools)
-devtools::install_github("brandmaier/semtree")
+pak::pak("brandmaier/semtree")
 
-# even better: install with package vignette (extra documentation)
-devtools::install_github("brandmaier/semtree",force=TRUE, build_opts = c())
 ```
 
 ## Usage
@@ -85,17 +83,26 @@ criterion of 1% and splits based on score-based tests, and plot the resulting
 tree:
 
 ```{r eval=FALSE, echo=TRUE}
-ctrl <- semtree_control(method="score", max.depth = 2, alpha = 0.01)
+ctrl <- semtree_control(
+  method="score", 
+  max.depth = 2, 
+  alpha = 0.01)
 
-tree <- semtree(model = model, data = bw, control = ctrl)
+tree <- semtree(model = model, 
+                data = bw, 
+                control = ctrl)
 plot(tree)
  
 ```
 
 ```{r birthwt, eval=TRUE, echo=FALSE}
-ctrl <- semtree_control(method="score", max.depth = 2, alpha = 0.01)
+ctrl <- semtree_control(method="score", 
+                        max.depth = 2, 
+                        alpha = 0.01)
 
-tree <- semtree(model = model, data = bw, control = ctrl)
+tree <- semtree(model = model, 
+                data = bw, 
+                control = ctrl)
 
 plot(tree)
 

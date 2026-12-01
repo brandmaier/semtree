@@ -89,7 +89,7 @@ partialDependence.semforest_stripped <- function(x, data, reference.var, support
 #' . Use this argument to provide specific points for which to obtain marginal
 #' dependence values; for example, the mean and +/- 1SD of \code{reference.var}.
 #' @param mc Integer. If \code{mc} is not \code{NULL}, the function will sample
-#' \code{mc} number of rows from \code{data} with replacement, to estimate
+#' \code{mc} number of rows from \code{data} without replacement, to estimate
 #' marginal dependency using Monte Carlo integration. This is less
 #' computationally expensive.
 #' @param FUN Character string with function used to integrate predictions
@@ -219,6 +219,13 @@ seq_unif.character <- function(x, length.out) {
     warning("length.out is less than the number of unique values")
   }
   sample(unique(x), size = min(length.out, x.length))
+}
+
+# currently unused
+seq_unif.ordered <- function(x, length.out) {
+  values <- sort(unique(x[!is.na(x)]))
+  if (!length(values)) stop("Cannot construct a grid from all-missing data.")
+  values[unique(round(seq(1, length(values), length.out = min(length.out, length(values)))))]
 }
 
 seq_unif.factor <- function(x, length.out) {

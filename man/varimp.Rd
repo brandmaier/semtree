@@ -3,7 +3,6 @@
 \name{varimp}
 \alias{varimp}
 \alias{plot.semforest.varimp}
-\alias{varimpConvergencePlot}
 \alias{print.semforest.varimp}
 \title{SEM Forest Variable Importance}
 \usage{
@@ -46,6 +45,9 @@ splits over a \code{\link{semforest}} object.
 Brandmaier, A.M., Oertzen, T. v., McArdle, J.J., & Lindenberger,
 U. (2013). Structural equation model trees. \emph{Psychological Methods},
 18(1), 71-86.
+}
+\seealso{
+\code{\link{varimpConvergencePlot}}
 }
 \author{
 Andreas M. Brandmaier, John J. Prindle

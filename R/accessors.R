@@ -4,9 +4,17 @@ getData <- function(x, ...) {
 }
 
 #' @noRd
-getData.tree <- function(x, ...) {
-  if (!inherits(x, "tree")) {
-    stop("x must inherit from class 'tree'")
+
+getData.semforest <- function(x, ...) {
+  if (!inherits(x, "semforest")) {
+    stop("x must inherit from class 'semforest'")
+  } 
+}
+
+#' @noRd
+getData.semtree <- function(x, ...) {
+  if (!inherits(x, "semtree")) {
+    stop("x must inherit from class 'semtree'")
   }
   
   if (is.null(x$data)) {

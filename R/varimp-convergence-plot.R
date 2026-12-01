@@ -1,6 +1,4 @@
 
-#vim <- varimp(forest, return.vector=T)
-
 nacumsum <- function(x) {
 	x[is.na(x)] <- 0
 	return(cumsum(x))

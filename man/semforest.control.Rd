@@ -17,8 +17,6 @@ semforest.control(
 )
 
 semforest_score_control(...)
-
-semforest_control(...)
 }
 \arguments{
 \item{num.trees}{Number of trees.}

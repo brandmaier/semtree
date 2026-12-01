@@ -19,3 +19,11 @@ hellinger(mu1, cov1, mu2, cov2)
 Compute distance between two multivariate normal distribution
 of matching dimension. To be used with the diversity function.
 }
+\examples{
+mu1 <- c(0, 0)
+mu2 <- c(1, 0)
+cov1 <- diag(2)
+cov2 <- diag(2)
+hellinger(mu1, cov1, mu2, cov2)
+
+}

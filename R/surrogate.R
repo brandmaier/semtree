@@ -39,7 +39,6 @@ for (j in 1:ncol(mydata)) {
     
   }
   
-  #debug: cat("Add rule", best_agree_rule$name," ",best_agree_rule$relation," ",best_agree_rule$value, " with score ",best_agree,"\n")
   # for every variable, add the best one as potential candidate
   if (best_agree != -Inf)
     results$add(score = best_agree, payload = best_agree_rule)

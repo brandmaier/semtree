@@ -10,6 +10,9 @@ recodeAllSubsets <-
       values_set <- sort(unique(v))
     }
     
+    if (length(values_set)>10)
+      warning("Warning! Too many categories in categorical variable!")
+    
     num_sets <- 2 ** (length(values_set) - 1)
     
     if (num_sets == 1) {

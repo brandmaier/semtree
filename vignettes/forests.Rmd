@@ -26,7 +26,7 @@ Here, we use the `affect` dataset and a simple SEM with only a single observed v
 
 Load affect dataset from the `psychTools` package. These are data from two studies conducted in the Personality, Motivation and Cognition Laboratory at Northwestern University to  study affect dimensionality and the relationship to various personality dimensions.
 
-```{r}
+```{r loaddata}
 library(psychTools)
 data(affect)
 
@@ -45,7 +45,7 @@ affect$imp <- as.ordered(affect$imp)
 
 The following code implements a simple SEM with only a single manifest variables and two parameters, the mean of state anxiety after having watched a movie (`state2`), $\mu$, and the variance of state anxiety, $\sigma^2$.
 
-```{r}
+```{r omxspecification}
 library(OpenMx)
 manifests<-c("state2")
 latents<-c()
@@ -73,7 +73,7 @@ summary(result)
 
 Create a forest control object that stores all tuning parameters of the forest. Note that we use only 5 trees for illustration. Please increase the number in real applications to several hundreds. To speed up computation time, consider score-based test for variable selection in the trees.
 
-```{r}
+```{r createcontrol}
 control <- semforest_score_control(num.trees = 50)
 print(control)
 ```
@@ -117,14 +117,14 @@ From this, we can learn that variables such as `NA2` representing negative affec
 
 Variable importance estimates are averaged across all trees by taking the mean importance of each variable over all trees. Sometimes, these estimates may be distorted if a single tree produces unstable estimates. To obtain a more robust estimate, it may make sense to take the median across all trees to obtain the variable importance estimates:
 
-```{r}
+```{r printandplot}
 print(vim, sort.values=TRUE, aggregate="median")
 plot(vim, aggregate="median")
 ```
 
 To inspect, how well these estimates converged, we can look at the convergence plot that shows the estimates as a function of the number of trees considered:
 
-```{r}
+```{r plotvimc}
 plot(vim, convergence=TRUE)
 ```
 
