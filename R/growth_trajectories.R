@@ -1,22 +1,33 @@
-plot_growth <- function(x, ...){
+plot_growth <- function(x, ...) {
   UseMethod("plot_growth", x)
 }
 
-plot_growth.default <- function(x, ...){
-  if(ncol(x) == 2) x$group <- 1
-  
-  # weird hack to stop CRAN from complaining about
-  # ggplot2 .data[[...]] argument
-  .data <- NULL
-  
-  ggplot2::ggplot(x, ggplot2::aes(x = .data[[names(x)[2]]], 
-                                         y = .data[[names(x)[3]]], 
-                                         colour = .data[[names(x)[1]]])) + 
-    ggplot2::geom_point() + 
-    ggplot2::geom_path() +
+#' @importFrom rlang .data
+plot_growth.default <- function(x, ...) {
+  reference <- setdiff(names(x), c("Time", "value", "Statistic"))
+  if (!all(c("Time", "value") %in% names(x))) {
+    stop("Growth samples must contain Time and value columns.")
+  }
+  groups <- c(reference, intersect("Statistic", names(x)))
+  # Work on a copy so plotting never adds columns to the result by reference.
+  samples <- as.data.frame(x)
+  group_name <- ".pd_group"
+  while (group_name %in% names(samples)) group_name <- paste0(group_name, "_")
+  samples[[group_name]] <- if (length(groups)) {
+    do.call(interaction, c(samples[groups], list(drop = TRUE, lex.order = TRUE)))
+  } else {
+    factor(rep(1L, nrow(samples)))
+  }
+  ggplot2::ggplot(samples, ggplot2::aes(
+    x = .data[["Time"]], y = .data[["value"]],
+    colour = .data[[group_name]], group = .data[[group_name]]
+  )) +
+    ggplot2::geom_point() +
+    ggplot2::geom_line(...) +
+    ggplot2::labs(colour = paste(groups, collapse = ":")) +
     ggplot2::theme_bw()
 }
 
-.trajectory <- function(m, L){
-  colSums(m * t(L))
+.trajectory <- function(m, L) {
+  as.vector(L %*% m)
 }

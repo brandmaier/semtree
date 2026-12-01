@@ -1,96 +1,40 @@
-plot_partialDependence <-
-  function(x,
-           parameter = NULL,
-           type = "l",
-           xlab = NULL,
-           ylab = NULL,
-           ...) {
-    
-    # weird hack to stop CRAN from complaining about
-    # ggplot2 .data[[...]] argument
-    .data <- NULL
-    
-    if (is.null(parameter)) {
-      stop("Please specify argument 'parameter'!")
+#' @importFrom rlang .data
+plot_partialDependence <- function(x, parameter = NULL, type = "l",
+                                   xlab = NULL, ylab = NULL, ...) {
+  if (is.null(parameter) || length(parameter) != 1L ||
+      !parameter %in% names(x$samples)) {
+    stop("Please specify a parameter column present in the partial dependence samples.")
+  }
+  reference <- x$reference.var
+  if (!length(reference) || length(reference) > 2L) {
+    stop("Plots are supported with one or two reference variables.")
+  }
+  categorical <- function(name) {
+    is.factor(x$samples[[name]]) || is.character(x$samples[[name]]) ||
+      is.logical(x$samples[[name]])
+  }
+  if (length(reference) == 2L) {
+    if (categorical(reference[1L]) && !categorical(reference[2L])) {
+      reference <- rev(reference)
     }
-
-    num_reference_vars <- length(x$reference.var)
-
-    if (num_reference_vars == 1) {
-      if (is.null(xlab)) {
-        xlab <- x$reference.var
-      }
-
-      if (is.null(ylab)) {
-        ylab <- parameter
-      }
-
-      is_fac <- is.factor(x$samples[[x$reference.var]])
-
-      if (!is_fac) {
-        ggplot2::ggplot(
-          x$samples,
-          ggplot2::aes(x = .data[[x$reference.var]], 
-                       y = .data[[parameter]])
-        ) +
-          ggplot2::geom_line() +
-          ggplot2::theme_light() +
-          ggplot2::ggtitle("Partial Dependence Plot")
-      } else {
-        ggplot2::ggplot(
-          x$samples,
-          ggplot2::aes(
-            x = .data[[x$reference.var]],
-            y = .data[[parameter]],
-            fill = .data[[x$reference.var]]
-          )
-        ) +
-          ggplot2::geom_bar(stat = "identity") +
-          ggplot2::theme_light() +
-          ggplot2::ggtitle("Partial Dependence Plot")
-      }
-    } else if (num_reference_vars == 2) {
-      is_fac1 <- is.factor(x$samples[[x$reference.var[1]]])
-      is_fac2 <- is.factor(x$samples[[x$reference.var[2]]])
-
-      if (is_fac1 && !is_fac2) { # swap factor to second position
-        is_fac1 <- is_fac2
-        is_fac2 <- TRUE
-        temp <- x$reference.var[1]
-        x$reference.var[1] <- x$reference.var[2]
-        x$reference.var[2] <- temp
-      }
-
-      if (!is_fac1) {
-        gp <- ggplot2::ggplot(
-          x$samples,
-          ggplot2::aes_string(x = x$reference.var[1], y = parameter)
-        ) +
-          ggplot2::geom_line() +
-          ggplot2::theme_light() +
-          ggplot2::ggtitle("Partial Dependence Plot")
-      } else {
-        gp <- ggplot2::ggplot(
-          x$samples,
-          ggplot2::aes_string(
-            x = x$reference.var[1],
-            y = parameter,
-            fill = x$reference.var[1]
-          )
-        ) +
-          ggplot2::geom_bar(stat = "identity") +
-          ggplot2::theme_light() +
-          ggplot2::ggtitle("Partial Dependence Plot")
-      }
-
-      if (is_fac2) {
-        gp <- gp + ggplot2::facet_wrap(x$reference.var[2])
-      } else {
-        ui_stop("Plots are currently only supported if at least one reference variable is a factor.")
-      }
-
-      return(gp)
-    } else {
-      ui_stop("Plots are supported with only up to 2 reference variables.")
+    if (!categorical(reference[2L])) {
+      stop("Two-variable plots require at least one categorical reference variable.")
     }
   }
+  x_name <- reference[1L]
+  gp <- ggplot2::ggplot(x$samples,
+                       ggplot2::aes(x = .data[[x_name]], y = .data[[parameter]]))
+  if (categorical(x_name)) {
+    gp <- gp + ggplot2::geom_col(ggplot2::aes(fill = .data[[x_name]]), ...)
+  } else {
+    type <- match.arg(type, c("l", "p", "b"))
+    if (type %in% c("l", "b")) gp <- gp + ggplot2::geom_line(...)
+    if (type %in% c("p", "b")) gp <- gp + ggplot2::geom_point(...)
+  }
+  if (length(reference) == 2L) {
+    gp <- gp + ggplot2::facet_wrap(ggplot2::vars(!!rlang::sym(reference[2L])))
+  }
+  gp + ggplot2::theme_light() + ggplot2::ggtitle("Partial Dependence Plot") +
+    ggplot2::labs(x = if (is.null(xlab)) x_name else xlab,
+                  y = if (is.null(ylab)) parameter else ylab)
+}

@@ -29,7 +29,7 @@ Providing two (or more) variables allows for probing interactions, but note
 that this is computationally expensive.}
 
 \item{support}{Integer. Number of grid points for interpolating the
-\code{reference.var}. Alternatively, use \code{points} for one or more
+\code{reference.var}. Integer grids use observed integer values. Alternatively, use \code{points} for one or more
 variables named in \code{reference.var}.}
 
 \item{points}{Named list, with elements corresponding to \code{reference.var}
@@ -37,14 +37,14 @@ variables named in \code{reference.var}.}
 dependence values; for example, the mean and +/- 1SD of \code{reference.var}.}
 
 \item{mc}{Integer. If \code{mc} is not \code{NULL}, the function will sample
-\code{mc} number of rows from \code{data} with replacement, to estimate
+\code{mc} number of rows from \code{data} without replacement, to estimate
 marginal dependency using Monte Carlo integration. This is less
 computationally expensive.}
 
 \item{FUN}{Character string with function used to integrate predictions
 across all elements of \code{x}.}
 
-\item{times}{Numeric matrix, representing the factor loadings of a latent
+\item{times}{Required numeric matrix, representing the factor loadings of a latent
 growth model, with columns equal to the number of growth \code{parameters},
 and rows equal to the number of measurement occasions.}
 
@@ -61,3 +61,7 @@ on the predicted trajectory of a latent growth model.
 \author{
 Caspar J. Van Lissa
 }
+
+\value{Samples contain the reference variables, \code{Time} (row index in
+\code{times}) and \code{value}. Vector-valued summaries also include a
+\code{Statistic} column, such as quantile labels.}
