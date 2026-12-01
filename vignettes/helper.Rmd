@@ -1,0 +1,115 @@
+---
+title: "Helper functions for SEM trees and forests"
+output: rmarkdown::html_vignette
+author: "Andreas M. Brandmaier"
+date: "`r Sys.Date()`"
+vignette: >
+  %\VignetteIndexEntry{Helper functions for SEM trees and forests}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+  
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+```
+
+This page introduces some of the little helper functions to work with SEM trees. 
+They are not needed for a standard analysis but can come in handy for working with trees and forests, e.g., when you want to prune them, look at branches of trees, etc.
+
+## Grow a small tree and forest
+
+To illustrate the usage of some of the helper functions, we first grow a tree and a forest.
+The same model and predictors are used for both fits. The model estimates the
+mean and variance of `y`. Each binary predictor shifts the mean, so the four
+groups give the tree two opportunities to split along each branch.
+
+```{r fit, message=FALSE}
+library(semtree)
+
+set.seed(2026)
+dat <- expand.grid(group = 0:1, condition = 0:1, replicate = seq_len(40))
+dat$y <- 8 * dat$group + 3 * dat$condition + rnorm(nrow(dat))
+dat$replicate <- NULL
+
+model <- OpenMx::mxModel(
+  "Mean and variance",
+  type = "RAM",
+  manifestVars = "y",
+  OpenMx::mxPath(from = "one", to = "y", values = mean(dat$y)),
+  OpenMx::mxPath(from = "y", arrows = 2, values = var(dat$y)),
+  OpenMx::mxData(dat["y"], type = "raw")
+)
+
+predictors <- c("group", "condition")
+tree_control <- semtree_control(method = "naive", max.depth = 2, min.N = 20)
+tree <- semtree(model, data = dat, predictors = predictors,
+                control = tree_control)
+
+set.seed(2027)
+forest <- semforest(
+  model, data = dat, predictors = predictors,
+  control = semforest_control(
+    num.trees = 2, sampling = "bootstrap", mtry = 2, control = tree_control
+  )
+)
+```
+
+## Select nodes and identify leaves
+
+Printing the tree shows the node IDs in brackets. 
+
+```{r nodes}
+print(tree)
+```
+
+To get a sub tree starting from a node with a given ID, simply use indexing:
+
+```{r nodes2}
+subtree <- tree[2]
+print(subtree)
+```
+
+## Select a tree from the forest
+
+For a SEM forest, the index is the position of a tree in the ensemble.
+`forest[2]` returns the second fitted tree, which can be inspected like
+the standalone tree.
+
+```{r forest-tree}
+second_tree <- forest[2]
+print(second_tree)
+```
+
+## Measure height/depths of a tree
+
+`getDepth()` counts the edges on the longest path from the supplied node
+to a leaf. A leaf has height zero. 
+
+```{r heights}
+c(tree = getDepth(tree), branch = getDepth(subtree))
+```
+
+## Prune the tree
+
+With `max.depth = 1`, pruning retains the root split and turns its children
+into leaves. It returns a new tree, so the original is available for comparison.
+
+```{r prune}
+pruned <- prune(tree, max.depth = 1)
+data.frame(
+  tree = c("Original", "Pruned"),
+  height = c(getDepth(tree), getDepth(pruned)),
+  leaves = c(length(getLeafs(tree)), length(getLeafs(pruned)))
+)
+print(pruned)
+```
+
+
+## Get all leafs
+
+This gets a vector of all leafs:
+
+```{r leafs}
+leafs <- getLeafs(tree)
+print(length(leafs))
+```
