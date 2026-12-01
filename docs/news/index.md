@@ -5,7 +5,7 @@
 ### Breaking changes and changed defaults
 
 - Forests constructed with
-  [`semforest_control()`](../reference/semforest.control.md) now use
+  [`semforest_control()`](../reference/semforest_control.md) now use
   `method = "naive"` with MaxLR-based split-point selection instead of
   the previous `"fair"` method. This can change the resulting forests
   and variable importance estimates. To retain fair splitting, pass
@@ -64,8 +64,8 @@
   [`plot.semtree()`](../reference/plot.semtree.md).
 - Added missing usage documentation for
   [`hellinger()`](../reference/hellinger.md),
-  [`semforest_control()`](../reference/semforest.control.md),
-  [`semforest_score_control()`](../reference/semforest.control.md), and
+  [`semforest_control()`](../reference/semforest_control.md),
+  [`semforest_score_control()`](../reference/semforest_control.md), and
   [`varimpConvergencePlot()`](../reference/varimpConvergencePlot.md).
 - Improved input validation and diagnostic messages.
 
@@ -114,8 +114,8 @@ CRAN release: 2024-04-08
   cannot be computed (e.g., models with Heywood cases)
 - leaner package imports: removed dependency on bitops and stringr
   package
-- prefer [`semforest_control()`](../reference/semforest.control.md) over
-  [`semforest.control()`](../reference/semforest.control.md) and
+- prefer [`semforest_control()`](../reference/semforest_control.md) over
+  [`semforest.control()`](../reference/semforest_control.md) and
   [`semtree_control()`](../reference/semtree_control.md) over
   [`semtree.control()`](../reference/semtree_control.md)
 - added heuristics for choosing `mtry` in forests (if `NULL`) and for

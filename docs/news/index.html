@@ -46,7 +46,7 @@
 <h2 class="pkg-version" data-toc-text="0.10.0" id="semtree-0100-2026">semtree 0.10.0 (2026)<a class="anchor" aria-label="anchor" href="#semtree-0100-2026"></a></h2>
 <div class="section level3">
 <h3 id="breaking-changes-and-changed-defaults-0-10-0">Breaking changes and changed defaults<a class="anchor" aria-label="anchor" href="#breaking-changes-and-changed-defaults-0-10-0"></a></h3>
-<ul><li>Forests constructed with <code><a href="../reference/semforest.control.html">semforest_control()</a></code> now use <code>method = "naive"</code> with MaxLR-based split-point selection instead of the previous <code>"fair"</code> method. This can change the resulting forests and variable importance estimates. To retain fair splitting, pass <code>control = semtree_control(method = "fair", alpha = 1)</code> explicitly.</li>
+<ul><li>Forests constructed with <code><a href="../reference/semforest_control.html">semforest_control()</a></code> now use <code>method = "naive"</code> with MaxLR-based split-point selection instead of the previous <code>"fair"</code> method. This can change the resulting forests and variable importance estimates. To retain fair splitting, pass <code>control = semtree_control(method = "fair", alpha = 1)</code> explicitly.</li>
 <li>
 <code><a href="../reference/semtree_control.html">semtree.control()</a></code> is deprecated in favor of <code><a href="../reference/semtree_control.html">semtree_control()</a></code>. Existing calls issue a warning; use the new name in scripts.</li>
 <li>Removed the deprecated <code>folds</code> argument and the unused <code>fold</code> option from tree controls.</li>
@@ -77,7 +77,7 @@
 <div class="section level3">
 <h3 id="documentation-and-maintenance-0-10-0">Documentation and maintenance<a class="anchor" aria-label="anchor" href="#documentation-and-maintenance-0-10-0"></a></h3>
 <ul><li>Added a dedicated help page for <code><a href="../reference/plot.semtree.html">plot.semtree()</a></code>.</li>
-<li>Added missing usage documentation for <code><a href="../reference/hellinger.html">hellinger()</a></code>, <code><a href="../reference/semforest.control.html">semforest_control()</a></code>, <code><a href="../reference/semforest.control.html">semforest_score_control()</a></code>, and <code><a href="../reference/varimpConvergencePlot.html">varimpConvergencePlot()</a></code>.</li>
+<li>Added missing usage documentation for <code><a href="../reference/hellinger.html">hellinger()</a></code>, <code><a href="../reference/semforest_control.html">semforest_control()</a></code>, <code><a href="../reference/semforest_control.html">semforest_score_control()</a></code>, and <code><a href="../reference/varimpConvergencePlot.html">varimpConvergencePlot()</a></code>.</li>
 <li>Improved input validation and diagnostic messages.</li>
 </ul></div>
 </div>
@@ -105,7 +105,7 @@
 <h2 class="pkg-version" data-toc-text="0.9.20" id="semtree-0920-2024">semtree 0.9.20 (2024)<a class="anchor" aria-label="anchor" href="#semtree-0920-2024"></a></h2><p class="text-muted">CRAN release: 2024-04-08</p>
 <ul><li>added an error handler for score-based tests when the vcov matrix cannot be computed (e.g., models with Heywood cases)</li>
 <li>leaner package imports: removed dependency on bitops and stringr package</li>
-<li>prefer <code><a href="../reference/semforest.control.html">semforest_control()</a></code> over <code><a href="../reference/semforest.control.html">semforest.control()</a></code> and <code><a href="../reference/semtree_control.html">semtree_control()</a></code> over <code><a href="../reference/semtree_control.html">semtree.control()</a></code>
+<li>prefer <code><a href="../reference/semforest_control.html">semforest_control()</a></code> over <code><a href="../reference/semforest_control.html">semforest.control()</a></code> and <code><a href="../reference/semtree_control.html">semtree_control()</a></code> over <code><a href="../reference/semtree_control.html">semtree.control()</a></code>
 </li>
 <li>added heuristics for choosing <code>mtry</code> in forests (if <code>NULL</code>) and for choosing <code>min.N</code> and <code>min.bucket</code> (if <code>NULL</code>)</li>
 <li>moved dependency on <code>ctsemOMX</code> to suggested package</li>

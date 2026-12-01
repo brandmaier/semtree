@@ -101,7 +101,7 @@ tree.lc <- semtree(model.cfa, data=cfa.sim, constraints=
                      local.invariance= c("F__x1","F__x2","F__x3","F__x4")))
 #> > Model was not run. Estimating parameters now.
 #> Beginning initial fit attemptFit attempt 0, fit=1298.9451536784, new current best! (was 23577.0760914388)                                                                            > No Invariance alpha selected. alpha.invariance set to:0.05
-#> Beginning initial fit attempt                             Beginning initial fit attemptFit attempt 0, fit=-1283.02560315233, new current best! (was 621.360407936133)                                                                              Beginning initial fit attemptFit attempt 0, fit=-790.650598262703, new current best! (was -667.657401072649)                                                                               Beginning initial fit attemptFit attempt 0, fit=-736.010057168879, new current best! (was -615.36820207966)                                                                              Beginning initial fit attemptFit attempt 0, fit=-1332.12327007281, new current best! (was 677.584745742238)                                                                              Beginning initial fit attemptFit attempt 0, fit=-795.443714634396, new current best! (was -676.959406258319)                                                                               Beginning initial fit attemptFit attempt 0, fit=-784.971830514303, new current best! (was -655.163863814537)                                                                               ✔ Tree construction finished [took 5s].
+#> Beginning initial fit attempt                             Beginning initial fit attemptFit attempt 0, fit=-1283.02560315233, new current best! (was 621.360407936133)                                                                              Beginning initial fit attemptFit attempt 0, fit=-790.650598262703, new current best! (was -667.657401072649)                                                                               Beginning initial fit attemptFit attempt 0, fit=-736.010057168879, new current best! (was -615.36820207966)                                                                              Beginning initial fit attemptFit attempt 0, fit=-1332.12327007281, new current best! (was 677.584745742238)                                                                              Beginning initial fit attemptFit attempt 0, fit=-795.443714634396, new current best! (was -676.959406258319)                                                                               Beginning initial fit attemptFit attempt 0, fit=-784.971830514303, new current best! (was -655.163863814537)                                                                               ✔ Tree construction finished [took 3s].
 ```
 
 Now we find `p1` as the only predictor that yields subgroups that pass
@@ -193,8 +193,8 @@ summary(result)
 #> AIC:       4243.926               8243.926                 8243.986
 #> BIC:      -5547.046               8268.465                 8252.584
 #> To get additional fit indices, see help(mxRefModels)
-#> timestamp: 2026-12-01 10:02:45 
-#> Wall clock time: 0.06241417 secs 
+#> timestamp: 2026-12-01 12:04:30 
+#> Wall clock time: 0.02158594 secs 
 #> optimizer:  SLSQP 
 #> OpenMx version number: 2.22.11 
 #> Need help?  See help(mxSummary)
@@ -290,7 +290,7 @@ picture:
 tree.biv3 <- semtree(model.biv, df.biv, constraints=
                       semtree.constraints(focus.parameters = "mu2"))
 #> > Model was not run. Estimating parameters now.
-#> Beginning initial fit attemptFit attempt 0, fit=8233.92582585158, new current best! (was 14528.4141425595)                                                                             Beginning initial fit attemptFit attempt 0, fit=8233.92582585143, new current best! (was 8233.92582585158)                                                                             Beginning initial fit attemptFit attempt 0, fit=3454.12434636158, new current best! (was 4066.88531956853)                                                                             Beginning initial fit attemptFit attempt 0, fit=3566.5692080098, new current best! (was 4167.0405062829)                                                                           ✔ Tree construction finished [took 2s].
+#> Beginning initial fit attemptFit attempt 0, fit=8233.92582585158, new current best! (was 14528.4141425595)                                                                             Beginning initial fit attemptFit attempt 0, fit=8233.92582585143, new current best! (was 8233.92582585158)                                                                             Beginning initial fit attemptFit attempt 0, fit=3454.12434636158, new current best! (was 4066.88531956853)                                                                             Beginning initial fit attemptFit attempt 0, fit=3566.5692080098, new current best! (was 4167.0405062829)                                                                           ✔ Tree construction finished [took 1s].
 ```
 
 And, indeed, we see only `grp2` as predictor whereas `grp1` was not
@@ -313,7 +313,7 @@ expect an empty tree (only the root node; no predictors selected):
 tree.biv4 <- semtree(model.biv, df.biv, constraints=
                       semtree.constraints(focus.parameters = "VAR_x2"))
 #> > Model was not run. Estimating parameters now.
-#> Beginning initial fit attemptFit attempt 0, fit=8233.92582585158, new current best! (was 14528.4141425595)                                                                             Beginning initial fit attemptFit attempt 0, fit=8233.92582585143, new current best! (was 8233.92582585158)                                                                             ✔ Tree construction finished [took 1s].
+#> Beginning initial fit attemptFit attempt 0, fit=8233.92582585158, new current best! (was 14528.4141425595)                                                                             Beginning initial fit attemptFit attempt 0, fit=8233.92582585143, new current best! (was 8233.92582585158)                                                                             ✔ Tree construction finished [took less than a second].
 
 plot(tree.biv4)
 ```

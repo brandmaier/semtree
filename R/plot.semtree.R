@@ -33,6 +33,7 @@ plot.semtree <- function(x,
     return(NULL)
   }
 
+
   tree <- x
 
   to.rpart.rec <- function(x, xx) {

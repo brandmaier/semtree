@@ -8,7 +8,7 @@
 #' @seealso \code{\link{proximity}}
 #' @references Brandmaier, A.M., Oertzen, T. v., McArdle, J.J., & Lindenberger,
 #' U. (2013). Structural equation model trees. \emph{Psychological Methods},
-#' 18(1), 71-86.
+#' 18(1), 71--86.
 #' @export
 outliers <- function(prox)
 {

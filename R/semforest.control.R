@@ -1,8 +1,8 @@
 #' SEM Forest Control Object
 #'
 #' A SEM Forest control object to tune parameters of the forest learning
-#' algorithm.
-#'
+#' algorithm. The most important parameter is the number of trees (\code{num.trees}).
+#' Also tune \code{mtry} according to the number of predictors.
 #'
 #' @aliases semforest.control semforest_control print.semforest.control semforest_score_control
 #' @param num.trees Number of trees.
@@ -14,10 +14,10 @@
 #' @author Andreas M. Brandmaier, John J. Prindle
 #' @references Brandmaier, A.M., Oertzen, T. v., McArdle, J.J., & Lindenberger,
 #' U. (2013). Structural equation model trees. \emph{Psychological Methods},
-#' 18(1), 71-86.
+#' 18(1), 71--86.
 #'
 #' @export
-semforest.control <-
+semforest_control <-
   function(num.trees = 5,
            sampling = "subsample",
            control = NA,
@@ -60,11 +60,12 @@ semforest_score_control <- function(...)
   return(ctrl)
 }
 
-#' @rdname semforest.control
+# @rdname semforest.control
 #' @param \dots Arguments passed to the control object. Please see \link{\code{semtree_control}}
 #' @noRd
 #' @export
-semforest_control <- function(...)
+semforest.control <- function(...)
 {
-  semforest.control(...)
+  warning("Calling semforest.control() is deprecated! Please use semforest_control() instead.")
+  semforest_control(...)
 }

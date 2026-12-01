@@ -96,8 +96,8 @@ summary(result)
 #> AIC:       953.1576               1293.158                 1293.229
 #> BIC:       426.3434               1299.429                 1293.096
 #> To get additional fit indices, see help(mxRefModels)
-#> timestamp: 2026-12-01 10:03:04 
-#> Wall clock time: 0.273972 secs 
+#> timestamp: 2026-12-01 12:04:49 
+#> Wall clock time: 0.391969 secs 
 #> optimizer:  SLSQP 
 #> OpenMx version number: 2.22.11 
 #> Need help?  See help(mxSummary)

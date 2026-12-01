@@ -64,11 +64,9 @@
 - [`proximity()`](proximity.md) : Compute proximity matrix
 - [`prune()`](prune.md) : Prune a SEM Tree or SEM Forest
 - [`se()`](se.md) : SEMtrees Parameter Estimates Standard Error Table
-- [`semforest.control()`](semforest.control.md)
-  [`semforest_score_control()`](semforest.control.md)
-  [`semforest_control()`](semforest.control.md) : SEM Forest Control
-  Object
 - [`semforest()`](semforest.md) : Create a SEM Forest
+- [`semforest_control()`](semforest_control.md) : SEM Forest Control
+  Object
 - [`.SCALE_METRIC`](semtree-package.md) : SEM Tree Package
 - [`semtree.constraints()`](semtree.constraints.md) : SEM Tree
   Constraints Object

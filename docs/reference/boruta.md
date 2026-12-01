@@ -55,7 +55,7 @@ boruta(
 
   Verbosity level for boruta processing similar to the same argument in
   [semtree.control](semtree_control.md) and
-  [semforest.control](semforest.control.md)
+  [semforest.control](semforest_control.md)
 
 - quant:
 

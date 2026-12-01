@@ -155,7 +155,7 @@ Theory and method:
 
 -   Brandmaier, A. M., von Oertzen, T., McArdle, J. J., &
     Lindenberger, U. (2013). Structural equation model trees.
-    *Psychological Methods*, 18, 71-86.
+    *Psychological Methods*, 18, 71--86.
 
 Applied examples (there are many more):
 

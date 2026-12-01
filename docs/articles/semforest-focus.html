@@ -144,8 +144,8 @@ parameters:</p>
 <span><span class="co">#&gt; AIC:       4241.944               8241.944                 8242.004</span></span>
 <span><span class="co">#&gt; BIC:      -5549.028               8266.483                 8250.602</span></span>
 <span><span class="co">#&gt; To get additional fit indices, see help(mxRefModels)</span></span>
-<span><span class="co">#&gt; timestamp: 2026-12-01 10:04:12 </span></span>
-<span><span class="co">#&gt; Wall clock time: 0.05802584 secs </span></span>
+<span><span class="co">#&gt; timestamp: 2026-12-01 12:05:33 </span></span>
+<span><span class="co">#&gt; Wall clock time: 0.07361817 secs </span></span>
 <span><span class="co">#&gt; optimizer:  SLSQP </span></span>
 <span><span class="co">#&gt; OpenMx version number: 2.22.11 </span></span>
 <span><span class="co">#&gt; Need help?  See help(mxSummary)</span></span></code></pre></div>
@@ -177,7 +177,7 @@ the chunk code or the installed semtree version changes.</p>
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">123</span><span class="op">)</span></span>
 <span><span class="va">forest</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/semforest.html">semforest</a></span><span class="op">(</span><span class="va">model.biv</span>, data<span class="op">=</span><span class="va">df.biv</span>,</span>
 <span>                    constraints <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>focus.parameters<span class="op">=</span><span class="va">fp</span><span class="op">)</span>,</span>
-<span>                    control<span class="op">=</span><span class="fu"><a href="../reference/semforest.control.html">semforest_control</a></span><span class="op">(</span>num.trees<span class="op">=</span><span class="fl">10</span>, control<span class="op">=</span><span class="fu"><a href="../reference/semtree_control.html">semtree_control</a></span><span class="op">(</span>method<span class="op">=</span><span class="st">"score"</span>,alpha<span class="op">=</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<span>                    control<span class="op">=</span><span class="fu"><a href="../reference/semforest_control.html">semforest_control</a></span><span class="op">(</span>num.trees<span class="op">=</span><span class="fl">10</span>, control<span class="op">=</span><span class="fu"><a href="../reference/semtree_control.html">semtree_control</a></span><span class="op">(</span>method<span class="op">=</span><span class="st">"score"</span>,alpha<span class="op">=</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p>By default, we see that individual trees are fully grown (without a
 p-value threshold). The first split is according to <code>grp2</code>
 because it best explains the group differences. Subsequent splits are
