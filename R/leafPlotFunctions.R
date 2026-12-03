@@ -1,5 +1,56 @@
-#'
-#'
+leafPlot <- function(tree) {
+  
+  p <- parameters(tree)
+  
+  limits_df <- data.frame(
+    parameter = rownames(p),
+    lower = apply(p,1,min)*1.1,
+    upper = apply(p,1,max)*1.1
+  )
+  
+  return(function(node, ...){
+
+    
+    df <- data.frame(
+      parameter = names(node$params),
+      estimate =   unname(node$params)
+    )
+    
+    library(ggplot2)
+    
+    ggplot(df, aes(x = estimate, y = 0)) +
+      geom_blank(
+        data = limits_df,
+        aes(x = lower, y = 0),
+        inherit.aes = FALSE
+      ) +
+      geom_blank(
+        data = limits_df,
+        aes(x = upper, y = 0),
+        inherit.aes = FALSE
+      ) +
+      geom_point(size = 1.5) +
+      facet_wrap(
+        vars(parameter),
+        ncol = 1,
+        scales = "free_x",
+        strip.position = "left"
+      ) +
+      scale_x_continuous(expand = expansion(mult = 0)) +
+      scale_y_continuous(NULL, limits = c(-1, 1), breaks = NULL) +
+      labs(x = NULL) +
+      theme_minimal()+
+      theme(text = element_text(size = 4),
+            axis.text.y = element_blank())
+  })
+}
+
+
+
+#' Leaf plot density
+#' 
+#' 
+#' @returns a function that is used by the \code{plot()} function to render the leaf nodes.
 #' @export
 leafPlotDensity <- function(tree, parametername_mean, parametername_variance) {
   
@@ -39,6 +90,8 @@ leafPlotDensity <- function(tree, parametername_mean, parametername_variance) {
   
 }
 
+#' @returns a function that is used by the \code{plot()} function to render the leaf nodes.
+
 #' @export
 leafPlotGrowthCurves <- function(timepoint_ids, xlab, ylab) {
   return(
@@ -69,6 +122,10 @@ leafPlotGrowthCurves <- function(timepoint_ids, xlab, ylab) {
   )
 }
 
+#' Leaf Plot Function: Lavaan path diagram
+#'
+#'
+#' @returns a function that is used by the \code{plot()} function to render the leaf nodes.
 #' @export
 leafPlotLavaanPathdiagram <- function() {
   
@@ -83,8 +140,19 @@ leafPlotLavaanPathdiagram <- function() {
   )
 }
 
+#' Leaf Plot Function: Empirical 2D Density
+#' 
+#' @param xlab Character. Optional label for the x-axis.
+#' @param ylab Character. Optional label fot the y-axis.
+#' @param density_bins Integer. Number of bins for the density plot.
+#' @param density_color Color for the density contours.
+#'
+#' @returns a function that is used by the \code{plot()} function to render the leaf nodes.
 #' @export
-leafPlotDensity2DEmpirical <- function(xlab=NULL, ylab=NULL, bins = 5) {
+leafPlotDensity2DEmpirical <- function(xlab=NULL, ylab=NULL, 
+                                       density_bins = 5, 
+                                       density_color="steelblue",
+                                       density_linewidth=0.7) {
   
   return(function(node, ...) {
   
@@ -92,7 +160,7 @@ leafPlotDensity2DEmpirical <- function(xlab=NULL, ylab=NULL, bins = 5) {
   ggplot(node$model$data@observed, aes(x = Agreeableness, 
                                       y = Extraversion)) +
     geom_point(alpha = 0.4) +
-    geom_density_2d(colour = "steelblue", linewidth = 0.7,bins = bins) +
+    geom_density_2d(colour = density_color, linewidth = density_linewidth,bins = density_bins) +
     labs(
       x = xlab,
       y = ylab

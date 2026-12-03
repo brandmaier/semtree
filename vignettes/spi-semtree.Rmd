@@ -12,8 +12,11 @@ vignette: >
 ```{r, include = FALSE}
 knitr::opts_chunk$set(
   collapse = TRUE,
-  comment = "#>"
+  comment = "#>",
+  warning = FALSE,
+  message = FALSE
 )
+
 ```
 
 ## Overview
@@ -142,3 +145,9 @@ plot(spi_tree_bonf)
 ```
 
 The Bonferroni-adjusted tree will typically be smaller or include fewer splits because candidate partitions must meet the more conservative significance threshold.
+
+We can also supply a custom plotting function for the leaf nodes to visualize the empirical distributions in each leaf:
+
+```{r}
+plot(spi_tree, leafPlotDensity2DEmpirical())
+```
