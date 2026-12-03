@@ -6,7 +6,7 @@
 \usage{
 \method{plot}{semtree}(
   x,
-  type = 2,
+  type = NULL,
   no.plot = FALSE,
   show.nonconvergence = FALSE,
   filter.parameters = NULL,

@@ -25,7 +25,7 @@ splitting value as set by \code{\link{semtree.control}}.
 \references{
 Brandmaier, A.M., Oertzen, T. v., McArdle, J.J., & Lindenberger,
 U. (2013). Structural equation model trees. \emph{Psychological Methods},
-18(1), 71-86.
+18(1), 71--86.
 }
 \author{
 Andreas M. Brandmaier, John J. Prindle

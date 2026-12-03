@@ -53,5 +53,3 @@ subtree <-
     }
   }
 
-# tree <- subtree(result2, startNode=9)
-# plot(tree)

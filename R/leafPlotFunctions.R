@@ -1,0 +1,147 @@
+#'
+#'
+#' @export
+leafPlotDensity <- function(tree, parametername_mean, parametername_variance) {
+  
+  # collect all leaf parameters
+  sapply(getLeafs(tree), function(x){x$params})
+  mins <- apply(sapply(getLeafs(tree), function(x){x$params}), 1,min, na.rm=TRUE)
+  maxs <- apply(sapply(getLeafs(tree), function(x){x$params}), 1,max, na.rm=TRUE)
+  
+  lbound <- mins[parametername_mean] - 2*sqrt(maxs[parametername_variance])
+  ubound <- maxs[parametername_mean] + 2*sqrt(maxs[parametername_variance])
+  
+  xlim <- c(lbound, ubound)
+  
+  # find tallest peak
+  peak <- 1/sqrt(2*maxs[parametername_variance])
+  ylim <- c(0, peak*1.01)
+  
+  return(function(node, ...){
+
+  mu <- node$params[parametername_mean]
+  sigma <- sqrt(node$params[parametername_variance])
+
+  
+  ggplot() +
+    stat_function(
+      fun = dnorm,
+      args = list(mean = mu, sd = sigma),
+      xlim = c( mu- 4*sigma, mu+4*sigma)
+    )+
+    coord_cartesian(xlim=xlim, ylim=ylim)+
+    theme_minimal()+
+    theme(text = element_text(size = 4))+
+    labs(x="",y="")+ theme(axis.text.y = element_blank())+
+    theme(plot.margin = margin(t = 0, r = 1, b = -2, l = -2, unit = "pt"))+
+    geom_vline(xintercept=0, color="#22222211",lwd=2)
+  })
+  
+}
+
+#' @export
+leafPlotGrowthCurves <- function(timepoint_ids, xlab, ylab) {
+  return(
+    function(node, ...) {
+      
+      model <- node$model
+      
+      if (inherits(model,"OpenMx")) {
+        mydata<- model@Data@X
+      } else if (inherits(model,"lavaan")) {
+        mydata <- model$data$observed
+      } else
+        stop("Not implemented")
+      
+      new_id_name <- tail(make.unique(c(names(mydata), "id")), 1)
+      
+      
+      mydata %>%  
+        dplyr::mutate(id = dplyr::row_number()) %>%
+        pivot_longer( timepoint_ids )%>% 
+        ggplot2::ggplot(aes(x=name,y=value,group=id)) +
+        geom_line()+
+        xlab(xlab)+
+        ylab(ylab)
+      
+      
+    }
+  )
+}
+
+#' @export
+leafPlotLavaanPathdiagram <- function() {
+  
+
+  return(
+  function(node, ...) {
+    
+    if (!inherits(node$model,"lavaan")) stop("Only lavaan models are currently supported")
+    
+    tidySEM::graph_sem(node$model, text_size=1)#+theme(text = element_text(size = 5))
+  }
+  )
+}
+
+#' @export
+leafPlotDensity2DEmpirical <- function(xlab=NULL, ylab=NULL, bins = 5) {
+  
+  return(function(node, ...) {
+  
+  
+  ggplot(node$model$data@observed, aes(x = Agreeableness, 
+                                      y = Extraversion)) +
+    geom_point(alpha = 0.4) +
+    geom_density_2d(colour = "steelblue", linewidth = 0.7,bins = bins) +
+    labs(
+      x = xlab,
+      y = ylab
+    ) + 
+    theme_minimal()+theme(text = element_text(size = 4))
+  
+})
+}
+
+#' @export
+leafPlotDensity2D <- function(parametername_mean_x, parametername_variance_x,
+                                parametername_mean_y, parametername_variance_y,
+                                parametername_covariance_xy, bins = 5){
+  
+  return(function(node, ...){
+
+  
+  params <- coef(node$model)
+  mean_x <- params[parametername_mean_x]
+  mean_y <- params[parametername_mean_y]
+  sd_x <- sqrt(params[parametername_variance_x])
+  sd_y <- sqrt(params[parametername_variance_y])
+  rho <- params[parametername_covariance_xy] / sqrt(sd_x^2*sd_y^2)
+  # Evaluate the density over ±4 standard deviations on each axis
+  grid <- expand.grid(
+    x = seq(mean_x - 4 * sd_x, mean_x + 4 * sd_x, length.out = 200),
+    y = seq(mean_y - 4 * sd_y, mean_y + 4 * sd_y, length.out = 200)
+  )
+  
+  zx <- (grid$x - mean_x) / sd_x
+  zy <- (grid$y - mean_y) / sd_y
+  q <- (zx^2 - 2 * rho * zx * zy + zy^2) / (1 - rho^2)
+  grid$density <- exp(-q / 2) / (2 * pi * sd_x * sd_y * sqrt(1 - rho^2))
+  
+  ggplot(grid, aes(x, y, z = density)) +
+#    geom_contour_filled(bins = 10) +
+    geom_contour(bins = bins,color="#222222")+
+    annotate("point", x = mean_x, y = mean_y, shape = 4, size = 3) +
+    labs(
+     # title = "Bivariate normal distribution",
+      x = "X",
+      y = "Y",
+      fill = "Joint density"
+    ) +
+    xlim(1,6)+
+    ylim(1,6)+
+    theme_minimal()+ theme(legend.position = "none")+
+    theme(text = element_text(size = 4))
+
+})
+
+}

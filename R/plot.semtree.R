@@ -22,7 +22,7 @@
 #'
 #' @exportS3Method plot semtree
 plot.semtree <- function(x,
-                         type = 2,
+                         type = NULL,
                          no.plot = FALSE,
                          show.nonconvergence = FALSE,
                          filter.parameters = NULL,
@@ -32,7 +32,19 @@ plot.semtree <- function(x,
 
     return(NULL)
   }
+  if (!is.null(type)) {
+    .plot.semtree.rpart(x, type, no.plot, show.nonconvergence, filter.parameters, ...)
+  } else {
+    .ggplotSemtree(x, parameters = filter.parameters, ...)
+  }
+}
 
+.plot.semtree.rpart <- function(x,
+                                type = 2,
+                                no.plot = FALSE,
+                                show.nonconvergence = FALSE,
+                                filter.parameters = NULL,
+                                ...) {
 
   tree <- x
 

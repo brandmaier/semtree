@@ -23,7 +23,7 @@ Evaluates the average deviance (-2LL) of a dataset given a forest.
 \references{
 Brandmaier, A.M., Oertzen, T. v., McArdle, J.J., & Lindenberger,
 U. (2013). Structural equation model trees. \emph{Psychological Methods},
-18(1), 71-86.
+18(1), 71--86.
 }
 \seealso{
 \code{\link{evaluateDataLikelihood}}, \code{\link{semtree}},

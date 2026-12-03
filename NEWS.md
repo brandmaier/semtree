@@ -1,3 +1,10 @@
+# semtree 0.11.0 (2026)
+
+## New features
+
+- New native plot function that supports customizable tree plots with diagrams
+- New vignette for helper functions
+
 # semtree 0.10.0 (2026)
 
 ## Breaking changes and changed defaults
@@ -47,6 +54,7 @@
   nodes whose models did not converge.
 - Added `filter.parameters` to `plot.semtree()` to select which
   parameter estimates are displayed.
+- Added support for other estimators in lavaan
   
 ## Documentation and maintenance
 

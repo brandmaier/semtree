@@ -113,3 +113,13 @@ This gets a vector of all leafs:
 leafs <- getLeafs(tree)
 print(length(leafs))
 ```
+
+## Saving memory
+
+When many trees need to be stored, you may wish to keep them around with only reduced information:
+
+```{r}
+utils::object.size(tree)
+tree <- strip(tree)
+utils::object.size(tree)
+```
