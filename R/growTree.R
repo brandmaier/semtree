@@ -361,7 +361,8 @@ growTree <- function(model = NULL, mydata = NULL,
   }
 
   # return values in result are:
-  # LL.max		: numeric, log likelihood ratio of best split
+  # test.type  : character, name of test statistic (e.g., "LR", "maxLR", "maxLM", "maxLMo", "LM")
+  # test.value : numeric, test statistic value of best split
   # split.max 	: numeric, split point; value to split best column on
   #               (for metric variables)
   # col.max		: index of best column
@@ -376,12 +377,12 @@ growTree <- function(model = NULL, mydata = NULL,
   # store the value of the selected test statistic
   node$lr <- NA
   if (!is.null(result)) {
-    node$lr <- result$LL.max
+    node$lr <- result$test.value
     node$result <- result
   }
 
   # if no split found, exit node without continuing growth
-  if (is.null(result) || is.null(result$LL.max)) {
+  if (is.null(result) || is.null(result$test.value)) {
     if (control$verbose) {
       ui_message("Best Likelihood Ratio was NULL. Stop splitting")
     }
@@ -427,10 +428,11 @@ growTree <- function(model = NULL, mydata = NULL,
         LR <- as.numeric(btn_matrix_max["LR", n1:n2])
 
         max_pos <- which.max(LR) + n1 - 1
-        node$result$LL.max <- node$lr <- as.numeric(btn_matrix_max["LR", max_pos])
+        node$result$test.value <- node$lr <- as.numeric(btn_matrix_max["LR", max_pos])
         node$result$split.max <- as.numeric(btn_matrix_max["split val", max_pos])
       }
 
+      node$result$test.type <- "maxLR"
       node$p <- computePval_maxLR(
         maxLR = node$lr, q = node$df,
         covariate = mydata[, result$col.max], from = control$strucchange.from,

@@ -30,6 +30,7 @@ print.semtree <-
           sep = ""
         )
     } else {
+      stat <- getNodeTestStat(tree)
       output <-
         paste(
           indent,
@@ -40,8 +41,9 @@ print.semtree <-
           " [N=",
           tree$N,
           " ",
-          "LR=",
-          round(tree$lr, digits = 2),
+          stat$type,
+          "=",
+          round(stat$value, digits = 2),
           ", df=",
           tree$df,
           "]\n",

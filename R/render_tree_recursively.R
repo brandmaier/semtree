@@ -219,7 +219,9 @@ render_tree_recursively <-
       pstr <- paste(",p=", round(node$p, 3))
       
     } else {
-      pstr <- paste(",lr=", round(node$lr, 3))
+      stat <- getNodeTestStat(node)
+      stat_label <- if (stat$type == "LR") "lr" else stat$type
+      pstr <- paste(paste0(",", stat_label, "="), round(stat$value, 3))
       
     }
     
