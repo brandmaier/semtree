@@ -773,7 +773,8 @@ fairSplit <-
     
     return(
       list(
-        LL.max = LL.max,
+        test.type = "LR",
+        test.value = LL.max,
         split.max = split.max,
         name.max = name.max,
         col.max = col.max,

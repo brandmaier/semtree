@@ -22,10 +22,9 @@ ScoreSplit <- function(model = NULL, mydata = NULL, control = NULL,
   btn.matrix <- NULL
   par.contrib <- NA
   
-  # Used for verbose = TRUE and not used outside this function
-  # Question: what do these variables refer to?
+  # Store type of test statistic for the best split
   level_max <- NA
-  test_max <- NA
+  test_max <- NA_character_
   
   # Compute scores
   Scores <- switch(control$sem.prog,
@@ -214,13 +213,15 @@ ScoreSplit <- function(model = NULL, mydata = NULL, control = NULL,
   
   if ((is.null(split.max)) || (is.na(split.max))) {
     if (control$report.level >= 50) ui_warn("Split.max is null or NA!\n")
-    p.max=1
-    LL.max=0
+    p.max <- 1
+    LL.max <- 0
+    test_max <- NA_character_
   }
   
   n.comp <- length(cmp.column.ids)
   
-  return(list(LL.max = LL.max, split.max = split.max, name.max = name.max,
+  return(list(test.type = test_max, test.value = LL.max,
+              split.max = split.max, name.max = name.max,
               col.max = col.max, type.max = type.max, n.comp = n.comp,
               btn.matrix = btn.matrix, invariance.filter = NULL, p.max = p.max,
               LL.ratio.max = LL.ratio.max, par.contrib = par.contrib))
